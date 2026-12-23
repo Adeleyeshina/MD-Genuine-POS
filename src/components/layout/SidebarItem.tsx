@@ -43,6 +43,7 @@ const SidebarItem = ({
     return (
       <NavLink
         to={item.path}
+        end
         onClick={onNavigate}
         title={isCollapsed ? item.label : undefined}
         className={({ isActive }) =>

@@ -21,20 +21,26 @@ const Sidebar = () => {
   const toggleCollapse = useUiStore((s) => s.toggleSidebarCollapse)
   const closeMobile = useUiStore((s) => s.closeMobileSidebar)
 
-  const hasPermission = useAuthStore((s) => s.hasPermission)
-  const hasAnyPermission = useAuthStore((s) => s.hasAnyPermission)
-  const hasRole = useAuthStore((s) => s.hasRole)
+  const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
 
   const visibleGroups = useMemo(() => {
+    if (!user) return []
+
     const canSee = (entry: {
       permission?: NavItem['permission']
       anyPermission?: NavItem['anyPermission']
       roles?: NavItem['roles']
     }) => {
-      if (entry.roles && !hasRole(entry.roles)) return false
-      if (entry.permission && !hasPermission(entry.permission)) return false
-      if (entry.anyPermission && !hasAnyPermission(entry.anyPermission)) {
+      if (entry.roles && !entry.roles.includes(user.role)) return false
+      if (user.role === 'admin') return true
+      if (entry.permission && !user.permissions.includes(entry.permission)) {
+        return false
+      }
+      if (
+        entry.anyPermission &&
+        !entry.anyPermission.some((p) => user.permissions.includes(p))
+      ) {
         return false
       }
       return true
@@ -54,7 +60,7 @@ const Sidebar = () => {
       ...group,
       items: filterItems(group.items),
     })).filter((group) => group.items.length > 0)
-  }, [hasPermission, hasAnyPermission, hasRole])
+  }, [user])
 
   const [openItemLabel, setOpenItemLabel] = useState<string | null>(() => {
     for (const group of visibleGroups) {

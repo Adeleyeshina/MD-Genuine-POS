@@ -4,9 +4,11 @@ import {
   ComingSoonPage,
   MaintenancePage,
   NotFoundPage,
+  ProtectedRoute,
   ServerErrorPage,
   UnauthorizedPage,
 } from '@/modules/auth'
+import { CreateProductPage } from '@/modules/products'
 
 const App = () => {
   return (
@@ -33,6 +35,10 @@ const App = () => {
             </div>
           }
         />
+
+        <Route element={<ProtectedRoute permission="products:create" />}>
+          <Route path="/products/create" element={<CreateProductPage />} />
+        </Route>
       </Route>
 
       <Route path="/500" element={<ServerErrorPage />} />
