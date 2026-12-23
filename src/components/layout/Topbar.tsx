@@ -1,4 +1,4 @@
-﻿import {
+import {
   Bell,
   ChevronDown,
   Mail,
@@ -49,8 +49,7 @@ const PREVIEW_PROFILES: Record<
   },
 }
 
-const isPreviewMode =
-  import.meta.env.DEV && import.meta.env.VITE_PREVIEW_MODE === 'true'
+const isPreviewMode = import.meta.env.VITE_PREVIEW_MODE === 'true'
 
 const Topbar = () => {
   const navigate = useNavigate()

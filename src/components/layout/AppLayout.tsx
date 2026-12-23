@@ -4,8 +4,7 @@ import { ALL_PERMISSIONS, useAuthStore } from '@/modules/auth'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 
-const isPreviewMode =
-  import.meta.env.DEV && import.meta.env.VITE_PREVIEW_MODE === 'true'
+const isPreviewMode = import.meta.env.VITE_PREVIEW_MODE === 'true'
 
 const AppLayout = () => {
   const user = useAuthStore((s) => s.user)
