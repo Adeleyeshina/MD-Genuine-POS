@@ -1,1 +1,389 @@
 @import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Brand Colors */
+  --color-brand-primary: #fe9f43;
+  --color-brand-secondary: #092c4c;
+  --color-brand-dark: #1b2850;
+  --color-brand-light: #f9fafb;
+  --color-brand-white: #ffffff;
+  --color-landing-dark: #01011e;
+
+  /* System Colors */
+  --color-success: #3eb780;
+  --color-danger: #ff0000;
+  --color-warning: #ffca18;
+  --color-info: #155eef;
+  --color-orange: #e04f16;
+  --color-purple: #6938ef;
+  --color-pink: #dd2590;
+  --color-indigo: #3538cd;
+  --color-cyan: #06aed4;
+  --color-teal: #0e9384;
+
+  /* Grey Scale */
+  --color-grey-100: #d3d5d7;
+  --color-grey-200: #bcbfc3;
+  --color-grey-300: #a6aaaf;
+  --color-grey-400: #90959b;
+  --color-grey-500: #7a8086;
+  --color-grey-600: #646b72;
+  --color-grey-700: #4d555e;
+  --color-grey-800: #37404a;
+  --color-grey-900: #212b36;
+
+  /* Light Surfaces */
+  --color-light-100: #fcfcfc;
+  --color-light-200: #fbfbfb;
+  --color-light-300: #fafafa;
+  --color-light-400: #f9f9f9;
+  --color-light-500: #f7f7f7;
+  --color-light-600: #f6f6f6;
+  --color-light-700: #f5f5f5;
+  --color-light-800: #f3f3f3;
+  --color-light-900: #f2f2f2;
+
+  /* Primary Shades */
+  --color-primary-100: #fff6ee;
+  --color-primary-200: #ffeddd;
+  --color-primary-300: #ffe3cb;
+  --color-primary-400: #ffdaba;
+  --color-primary-500: #ffd0a8;
+  --color-primary-600: #ffc796;
+  --color-primary-700: #ffbd84;
+  --color-primary-800: #ffb370;
+  --color-primary-900: #ffa95b;
+
+  /* Secondary Shades */
+  --color-secondary-100: #e4e8ec;
+  --color-secondary-200: #c9d1d9;
+  --color-secondary-300: #b0bbc7;
+  --color-secondary-400: #96a5b4;
+  --color-secondary-500: #7e8fa2;
+  --color-secondary-600: #667a91;
+  --color-secondary-700: #4e667f;
+  --color-secondary-800: #38526e;
+  --color-secondary-900: #213f5d;
+
+  /* Transparent / Soft Tints */
+  --color-primary-soft: #fff6ee;
+  --color-secondary-soft: #e6eaed;
+  --color-grey-soft: #fefefe;
+  --color-success-soft: #ecfaf2;
+  --color-warning-soft: #fffaea;
+  --color-danger-soft: #ffe8e8;
+  --color-info-soft: #eaf1fe;
+  --color-pink-soft: #fcebf5;
+  --color-purple-soft: #f2edfe;
+  --color-orange-soft: #fcefea;
+  --color-indigo-soft: #ededfb;
+  --color-cyan-soft: #e9f8fb;
+  --color-teal-soft: #e9f5f4;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-grey-900);
+    background-color: var(--color-brand-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Display Typography */
+@utility display-1 {
+  font-size: 40px;
+  line-height: 60px;
+  font-weight: 700;
+}
+
+@utility display-2 {
+  font-size: 32px;
+  line-height: 48px;
+  font-weight: 700;
+}
+
+@utility display-3 {
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+@utility display-4 {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+@utility display-5 {
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 700;
+}
+
+@utility display-6 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+/* Headings */
+@utility heading-1 {
+  font-size: 28px;
+  line-height: 42px;
+  font-weight: 700;
+}
+
+@utility heading-2 {
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+@utility heading-3 {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+@utility heading-4 {
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 700;
+}
+
+@utility heading-5 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+@utility heading-6 {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+}
+
+/* Body Typography (use with font-normal / font-medium / font-semibold / font-bold) */
+@utility text-xlarge {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility text-large {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+@utility text-medium {
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
+@utility text-small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@utility text-xsmall {
+  font-size: 10px;
+  line-height: 15px;
+}
+
+@theme {
+  /* Typography */
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Brand Colors */
+  --color-brand-primary: #fe9f43;
+  --color-brand-secondary: #092c4c;
+  --color-brand-dark: #1b2850;
+  --color-brand-light: #f9fafb;
+  --color-brand-white: #ffffff;
+  --color-landing-dark: #01011e;
+
+  /* System Colors */
+  --color-success: #3eb780;
+  --color-danger: #ff0000;
+  --color-warning: #ffca18;
+  --color-info: #155eef;
+  --color-orange: #e04f16;
+  --color-purple: #6938ef;
+  --color-pink: #dd2590;
+  --color-indigo: #3538cd;
+  --color-cyan: #06aed4;
+  --color-teal: #0e9384;
+
+  /* Grey Scale */
+  --color-grey-100: #d3d5d7;
+  --color-grey-200: #bcbfc3;
+  --color-grey-300: #a6aaaf;
+  --color-grey-400: #90959b;
+  --color-grey-500: #7a8086;
+  --color-grey-600: #646b72;
+  --color-grey-700: #4d555e;
+  --color-grey-800: #37404a;
+  --color-grey-900: #212b36;
+
+  /* Light Surfaces */
+  --color-light-100: #fcfcfc;
+  --color-light-200: #fbfbfb;
+  --color-light-300: #fafafa;
+  --color-light-400: #f9f9f9;
+  --color-light-500: #f7f7f7;
+  --color-light-600: #f6f6f6;
+  --color-light-700: #f5f5f5;
+  --color-light-800: #f3f3f3;
+  --color-light-900: #f2f2f2;
+
+  /* Primary Shades */
+  --color-primary-100: #fff6ee;
+  --color-primary-200: #ffeddd;
+  --color-primary-300: #ffe3cb;
+  --color-primary-400: #ffdaba;
+  --color-primary-500: #ffd0a8;
+  --color-primary-600: #ffc796;
+  --color-primary-700: #ffbd84;
+  --color-primary-800: #ffb370;
+  --color-primary-900: #ffa95b;
+
+  /* Secondary Shades */
+  --color-secondary-100: #e4e8ec;
+  --color-secondary-200: #c9d1d9;
+  --color-secondary-300: #b0bbc7;
+  --color-secondary-400: #96a5b4;
+  --color-secondary-500: #7e8fa2;
+  --color-secondary-600: #667a91;
+  --color-secondary-700: #4e667f;
+  --color-secondary-800: #38526e;
+  --color-secondary-900: #213f5d;
+
+  /* Transparent / Soft Tints */
+  --color-primary-soft: #fff6ee;
+  --color-secondary-soft: #e6eaed;
+  --color-grey-soft: #fefefe;
+  --color-success-soft: #ecfaf2;
+  --color-warning-soft: #fffaea;
+  --color-danger-soft: #ffe8e8;
+  --color-info-soft: #eaf1fe;
+  --color-pink-soft: #fcebf5;
+  --color-purple-soft: #f2edfe;
+  --color-orange-soft: #fcefea;
+  --color-indigo-soft: #ededfb;
+  --color-cyan-soft: #e9f8fb;
+  --color-teal-soft: #e9f5f4;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-grey-900);
+    background-color: var(--color-brand-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Display Typography */
+@utility display-1 {
+  font-size: 40px;
+  line-height: 60px;
+  font-weight: 700;
+}
+
+@utility display-2 {
+  font-size: 32px;
+  line-height: 48px;
+  font-weight: 700;
+}
+
+@utility display-3 {
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+@utility display-4 {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+@utility display-5 {
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 700;
+}
+
+@utility display-6 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+/* Headings */
+@utility heading-1 {
+  font-size: 28px;
+  line-height: 42px;
+  font-weight: 700;
+}
+
+@utility heading-2 {
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+@utility heading-3 {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+}
+
+@utility heading-4 {
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 700;
+}
+
+@utility heading-5 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+@utility heading-6 {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+}
+
+/* Body Typography (use with font-normal / font-medium / font-semibold / font-bold) */
+@utility text-xlarge {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility text-large {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+@utility text-medium {
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
+@utility text-small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@utility text-xsmall {
+  font-size: 10px;
+  line-height: 15px;
+}

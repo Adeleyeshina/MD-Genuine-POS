@@ -1,5 +1,7 @@
 export { default as PermissionGate } from './components/PermissionGate'
 export { default as ProtectedRoute } from './components/ProtectedRoute'
 export { ROLE_LABELS, ROLE_PERMISSIONS } from './constants/rbac'
+export { default as NotFoundPage } from './pages/NotFoundPage'
+export { default as UnauthorizedPage } from './pages/UnauthorizedPage'
 export { useAuthStore } from './stores/authStore'
 export type { AuthUser, Permission, Role } from './types/rbac'
