@@ -1,20 +1,40 @@
-import { Route, Routes } from 'react-router-dom'
-import {ComingSoonPage, MaintenancePage, NotFoundPage, ServerErrorPage, UnauthorizedPage,
+import { Navigate, Route, Routes } from 'react-router-dom'
+import AppLayout from '@/components/layout/AppLayout'
+import {
+  ComingSoonPage,
+  MaintenancePage,
+  NotFoundPage,
+  ServerErrorPage,
+  UnauthorizedPage,
 } from '@/modules/auth'
 
 const App = () => {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <main className="min-h-screen flex items-center justify-center bg-light-500">
-            <p className="text-large text-grey-900">
-              MD Genuine POS for Pages
-            </p>
-          </main>
-        }
-      />
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+      <Route element={<AppLayout />}>
+        <Route
+          path="/dashboard"
+          element={
+            <div className="rounded-[10px] bg-brand-white border border-secondary-soft p-6">
+              <h1 className="heading-3 text-grey-900">Dashboard</h1>
+              <p className="text-large text-grey-600 mt-1">
+                Sidebar & AppLayout shell is ready.
+              </p>
+            </div>
+          }
+        />
+        <Route
+          path="/pos"
+          element={
+            <div className="rounded-[10px] bg-brand-white border border-secondary-soft p-6">
+              <h1 className="heading-3 text-grey-900">POS Terminal</h1>
+            </div>
+          }
+        />
+      </Route>
+
       <Route path="/500" element={<ServerErrorPage />} />
       <Route path="/maintenance" element={<MaintenancePage />} />
       <Route path="/coming-soon" element={<ComingSoonPage />} />
