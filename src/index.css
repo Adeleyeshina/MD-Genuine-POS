@@ -194,6 +194,38 @@
   line-height: 15px;
 }
 
+/* TipTap Rich Text Editor */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--color-grey-300);
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+}
+
+.tiptap ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+}
+
+.tiptap blockquote {
+  border-left: 3px solid var(--color-brand-primary);
+  padding-left: 0.75rem;
+  color: var(--color-grey-600);
+}
+
+.tiptap code {
+  background-color: var(--color-light-700);
+  padding: 0.125rem 0.25rem;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
 @theme {
   /* Typography */
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -386,4 +418,36 @@
 @utility text-xsmall {
   font-size: 10px;
   line-height: 15px;
+}
+
+/* TipTap Rich Text Editor */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--color-grey-300);
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+}
+
+.tiptap ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+}
+
+.tiptap blockquote {
+  border-left: 3px solid var(--color-brand-primary);
+  padding-left: 0.75rem;
+  color: var(--color-grey-600);
+}
+
+.tiptap code {
+  background-color: var(--color-light-700);
+  padding: 0.125rem 0.25rem;
+  border-radius: 4px;
+  font-size: 13px;
 }

@@ -3,21 +3,25 @@ import { cn } from '@/lib/utils'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string
+  required?: boolean
   error?: string
   leftIcon?: ReactNode
   rightIcon?: ReactNode
   containerClassName?: string
+  labelAction?: ReactNode
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
       label,
+      required,
       error,
       leftIcon,
       rightIcon,
       className,
       containerClassName,
+      labelAction,
       id,
       ...props
     },
@@ -27,13 +31,19 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div className={cn('flex flex-col gap-1 w-full', containerClassName)}>
-        {label && (
-          <label
-            htmlFor={inputId}
-            className="text-large font-medium text-grey-900 text-left"
-          >
-            {label}
-          </label>
+        {(label || labelAction) && (
+          <div className="flex items-center justify-between gap-2">
+            {label && (
+              <label
+                htmlFor={inputId}
+                className="text-large font-medium text-grey-900 text-left"
+              >
+                {label}
+                {required && <span className="text-danger ml-0.5">*</span>}
+              </label>
+            )}
+            {labelAction}
+          </div>
         )}
 
         <div
