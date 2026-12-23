@@ -1,4 +1,4 @@
-﻿import { ChevronsLeft, ChevronsRight, LogOut, X } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, LogOut, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Image from '@/components/ui/Image'
@@ -94,22 +94,23 @@ const Sidebar = () => {
         <Link
           to="/dashboard"
           onClick={closeMobile}
-          className="flex items-center"
+          className="flex items-center gap-2.5 min-w-0"
         >
-          {collapsed ? (
-            <Image
-              src="/images/icons/brand-mark.png"
-              alt="MD Genuine POS"
-              containerClassName="size-8"
-              className="size-full object-contain"
-            />
-          ) : (
-            <Image
-              src="/images/icons/logo.png"
-              alt="MD Genuine POS"
-              containerClassName="h-9 w-28.5"
-              className="size-full object-contain object-left"
-            />
+          <Image
+            src="/images/icons/brand-mark.svg"
+            alt="MD Genuine POS"
+            containerClassName="size-9 shrink-0"
+            className="size-full object-contain"
+          />
+          {!collapsed && (
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <span className="heading-4 font-extrabold text-brand-secondary tracking-tight">
+                MD Genuine
+              </span>
+              <span className="rounded-sm bg-primary-100 border border-primary-300 px-1.5 py-0.5 text-xsmall font-bold text-brand-primary tracking-wider">
+                POS
+              </span>
+            </div>
           )}
         </Link>
 

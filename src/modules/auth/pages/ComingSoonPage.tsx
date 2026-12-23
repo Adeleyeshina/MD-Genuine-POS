@@ -1,4 +1,4 @@
-﻿import { useMemo } from 'react'
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import Button from '@/components/ui/Button'
@@ -51,9 +51,9 @@ const ComingSoonPage = () => {
 
       <section className="relative z-10 w-full max-w-200 rounded-card bg-brand-white/95 backdrop-blur-xs p-6 sm:p-10 flex flex-col items-center gap-8 sm:gap-10 text-center shadow-lg">
         <Image
-          src="/images/icons/brand-mark.png"
+          src="/images/icons/brand-mark.svg"
           alt="MD Genuine POS"
-          containerClassName="w-16.5 h-18.75 shrink-0"
+          containerClassName="size-16 shrink-0"
           className="size-full object-contain"
         />
 

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="md-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#092C4C" />
+      <stop offset="100%" stop-color="#1B2850" />
+    </linearGradient>
+    <linearGradient id="md-accent" x1="9" y1="9" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB370" />
+      <stop offset="100%" stop-color="#FE9F43" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#md-bg)" />
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="#213F5D" stroke-width="1.5" />
+  <path d="M10 27.5V14.5C10 13.3954 10.8954 12.5 12 12.5H13.4C14.11 12.5 14.77 12.87 15.13 13.48L20 21.6L24.87 13.48C25.23 12.87 25.89 12.5 26.6 12.5H28C29.1046 12.5 30 13.3954 30 14.5V27.5" stroke="url(#md-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M15.5 27.5L20 21.5L24.5 27.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="30" cy="12.5" r="2.25" fill="#3EB780" stroke="#092C4C" stroke-width="1" />
+</svg>
