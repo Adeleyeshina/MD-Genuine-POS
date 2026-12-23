@@ -15,9 +15,9 @@ const NotFoundPage = () => {
         <Image
           src="/images/status/error-404.svg"
           alt="Error 404 illustration"
-          containerClassName="w-full max-w-[520px]"
+          containerClassName="w-full max-w-130"
           className="w-full h-auto"
-          skeletonClassName="min-h-[300px] rounded-[10px]"
+          skeletonClassName="min-h-75 rounded-[10px]"
         />
       }
       title="Oops, something went wrong"

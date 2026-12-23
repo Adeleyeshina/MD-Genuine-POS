@@ -18,9 +18,9 @@ const UnauthorizedPage = () => {
         <Image
           src="/images/status/error-403.svg"
           alt="Access restricted illustration"
-          containerClassName="w-full max-w-[360px]"
+          containerClassName="w-full max-w-90"
           className="w-full h-auto"
-          skeletonClassName="min-h-[240px] rounded-[10px]"
+          skeletonClassName="min-h-60 rounded-[10px]"
         />
       }
       title="Access Restricted"

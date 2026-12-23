@@ -20,9 +20,22 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
-      useAuthStore.getState().logout()
+    if (axios.isAxiosError(error) && error.response) {
+      const { status } = error.response
+
+      if (status === 401) {
+        useAuthStore.getState().logout()
+      } else if (status === 503) {
+        if (window.location.pathname !== '/maintenance') {
+          window.location.assign('/maintenance')
+        }
+      } else if (status >= 500) {
+        if (window.location.pathname !== '/500') {
+          window.location.assign('/500')
+        }
+      }
     }
+
     return Promise.reject(error)
   },
 )

@@ -33,7 +33,7 @@ const StatusPage = ({
 
   return (
     <main className="min-h-screen w-full bg-light-500 flex items-center justify-center px-4 py-10">
-      <section className="flex flex-col items-center gap-8 max-w-[675px] w-full text-center">
+      <section className="flex flex-col items-center gap-8 max-w-2xl w-full text-center">
         <div className="w-full flex items-center justify-center">
           {illustration}
         </div>
@@ -52,7 +52,7 @@ const StatusPage = ({
               <img
                 src="/images/icons/circle-arrow-left.svg"
                 alt=""
-                className="size-[13px] shrink-0"
+                className="size-3.25 shrink-0"
               />
             }
           >
