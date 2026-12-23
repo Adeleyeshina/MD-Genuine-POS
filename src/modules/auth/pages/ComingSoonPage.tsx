@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+﻿import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import Button from '@/components/ui/Button'
@@ -49,7 +49,7 @@ const ComingSoonPage = () => {
         className="size-full object-cover"
       />
 
-      <section className="relative z-10 w-full max-w-200 rounded-[10px] bg-brand-white/95 backdrop-blur-xs p-6 sm:p-10 flex flex-col items-center gap-8 sm:gap-10 text-center shadow-lg">
+      <section className="relative z-10 w-full max-w-200 rounded-card bg-brand-white/95 backdrop-blur-xs p-6 sm:p-10 flex flex-col items-center gap-8 sm:gap-10 text-center shadow-lg">
         <Image
           src="/images/icons/brand-mark.png"
           alt="MD Genuine POS"
@@ -108,7 +108,7 @@ const ComingSoonPage = () => {
               key={item.name}
               href={item.href}
               aria-label={item.name}
-              className="size-8 rounded-[5px] overflow-hidden hover:opacity-90 transition-opacity"
+              className="size-8 rounded-control overflow-hidden hover:opacity-90 transition-opacity"
             >
               <Image
                 src={item.icon}

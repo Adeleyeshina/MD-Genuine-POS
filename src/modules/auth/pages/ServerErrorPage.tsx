@@ -1,4 +1,4 @@
-import StatusPage from '@/components/shared/StatusPage'
+﻿import StatusPage from '@/components/shared/StatusPage'
 import Image from '@/components/ui/Image'
 import { useAuthStore } from '../stores/authStore'
 
@@ -17,7 +17,7 @@ const ServerErrorPage = () => {
           alt="Server error 500 illustration"
           containerClassName="w-full max-w-105"
           className="w-full h-auto"
-          skeletonClassName="min-h-75 rounded-[10px]"
+          skeletonClassName="min-h-75 rounded-card"
         />
       }
       title="Oops, something went wrong"

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+﻿import { useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -18,7 +18,7 @@ const AccordionCard = ({
   const [isOpen, setIsOpen] = useState(defaultOpen)
 
   return (
-    <section className="rounded-[5px] border border-secondary-soft bg-brand-white">
+    <section className="rounded-control border border-secondary-soft bg-brand-white">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}

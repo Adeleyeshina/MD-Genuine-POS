@@ -4,6 +4,10 @@
   /* Typography */
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
+  /* Border Radius */
+  --radius-control: 5px;
+  --radius-card: 10px;
+
   /* Brand Colors */
   --color-brand-primary: #fe9f43;
   --color-brand-secondary: #092c4c;
@@ -229,6 +233,10 @@
 @theme {
   /* Typography */
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Border Radius */
+  --radius-control: 5px;
+  --radius-card: 10px;
 
   /* Brand Colors */
   --color-brand-primary: #fe9f43;

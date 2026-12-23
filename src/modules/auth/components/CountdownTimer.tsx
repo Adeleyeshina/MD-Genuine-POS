@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 
 interface CountdownTimerProps {
   targetDate: Date
@@ -47,7 +47,7 @@ const CountdownTimer = ({ targetDate }: CountdownTimerProps) => {
     <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-3.75">
       {units.map((unit, index) => (
         <div key={unit.label} className="flex items-center gap-3 sm:gap-3.75">
-          <div className="size-20 rounded-[5px] bg-brand-white border border-secondary-soft flex flex-col items-center justify-center gap-0.5">
+          <div className="size-20 rounded-control bg-brand-white border border-secondary-soft flex flex-col items-center justify-center gap-0.5">
             <span className="display-2 text-grey-900 leading-none">
               {unit.value}
             </span>

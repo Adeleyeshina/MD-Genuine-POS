@@ -1,4 +1,4 @@
-import { forwardRef, type TextareaHTMLAttributes } from 'react'
+﻿import { forwardRef, type TextareaHTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -41,7 +41,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={textareaId}
           className={cn(
-            'w-full min-h-28 rounded-[5px] border bg-brand-white p-3 text-large text-grey-900 placeholder:text-grey-300 outline-none transition-colors resize-y',
+            'w-full min-h-28 rounded-control border bg-brand-white p-3 text-large text-grey-900 placeholder:text-grey-300 outline-none transition-colors resize-y',
             error
               ? 'border-danger focus:border-danger'
               : 'border-secondary-soft focus:border-brand-primary',

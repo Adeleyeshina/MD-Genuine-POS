@@ -1,4 +1,4 @@
-import {
+﻿import {
   Bell,
   ChevronDown,
   Mail,
@@ -33,17 +33,17 @@ const PREVIEW_PROFILES: Record<
     permissions: ALL_PERMISSIONS,
   },
   manager: {
-    label: 'Staff — Manager Preset',
+    label: 'Staff â€” Manager Preset',
     role: 'staff',
     permissions: STAFF_PERMISSION_PRESETS.manager.permissions,
   },
   editor: {
-    label: 'Staff — Editor Preset',
+    label: 'Staff â€” Editor Preset',
     role: 'staff',
     permissions: STAFF_PERMISSION_PRESETS.editor.permissions,
   },
   cashier: {
-    label: 'Staff — Cashier Preset',
+    label: 'Staff â€” Cashier Preset',
     role: 'staff',
     permissions: STAFF_PERMISSION_PRESETS.cashier.permissions,
   },
@@ -100,20 +100,20 @@ const Topbar = () => {
           type="button"
           onClick={() => setMobileSidebarOpen(true)}
           aria-label="Open navigation"
-          className="lg:hidden rounded-[5px] p-2 text-grey-700 hover:bg-light-500 cursor-pointer"
+          className="lg:hidden rounded-control p-2 text-grey-700 hover:bg-light-500 cursor-pointer"
         >
           <Menu className="size-5" />
         </button>
 
-        <div className="hidden md:flex items-center gap-2 h-9.5 w-44 lg:w-64 xl:w-72 rounded-[5px] border border-secondary-soft bg-brand-white px-3 focus-within:border-brand-primary transition-colors">
+        <div className="hidden md:flex items-center gap-2 h-9.5 w-44 lg:w-64 xl:w-72 rounded-control border border-secondary-soft bg-brand-white px-3 focus-within:border-brand-primary transition-colors">
           <Search className="size-4 text-grey-400 shrink-0" />
           <input
             type="search"
             placeholder="Search"
             className="w-full min-w-0 bg-transparent text-large text-grey-900 placeholder:text-grey-400 outline-none"
           />
-          <kbd className="hidden lg:inline-block shrink-0 rounded-[4px] bg-light-700 px-1.5 py-0.5 text-xsmall font-semibold text-grey-600">
-            ⌘ K
+          <kbd className="hidden lg:inline-block shrink-0 rounded-sm bg-light-700 px-1.5 py-0.5 text-xsmall font-semibold text-grey-600">
+            âŒ˜ K
           </kbd>
         </div>
       </div>
@@ -129,7 +129,7 @@ const Topbar = () => {
               onChange={(e) =>
                 handlePreviewProfileChange(e.target.value as PreviewProfileKey)
               }
-              className="h-8 rounded-[5px] border border-secondary-soft bg-light-500 px-2 text-small font-semibold text-grey-900 outline-none focus:border-brand-primary cursor-pointer"
+              className="h-8 rounded-control border border-secondary-soft bg-light-500 px-2 text-small font-semibold text-grey-900 outline-none focus:border-brand-primary cursor-pointer"
             >
               {(Object.keys(PREVIEW_PROFILES) as Array<PreviewProfileKey>).map(
                 (key) => (
@@ -145,7 +145,7 @@ const Topbar = () => {
         {/* Store Selector */}
         <button
           type="button"
-          className="hidden lg:inline-flex items-center gap-2 h-9 rounded-[5px] border border-secondary-soft bg-brand-white px-3 text-medium font-medium text-grey-900 hover:bg-light-500 cursor-pointer shrink-0"
+          className="hidden lg:inline-flex items-center gap-2 h-9 rounded-control border border-secondary-soft bg-brand-white px-3 text-medium font-medium text-grey-900 hover:bg-light-500 cursor-pointer shrink-0"
         >
           <span className="size-5 rounded-full bg-brand-secondary text-brand-white flex items-center justify-center">
             <Store className="size-3" />
@@ -183,7 +183,7 @@ const Topbar = () => {
           type="button"
           onClick={handleFullscreen}
           aria-label="Toggle fullscreen"
-          className="hidden lg:flex size-9 items-center justify-center rounded-[5px] bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
+          className="hidden lg:flex size-9 items-center justify-center rounded-control bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
         >
           <Maximize className="size-4" />
         </button>
@@ -191,7 +191,7 @@ const Topbar = () => {
         <button
           type="button"
           aria-label="Messages"
-          className="relative hidden sm:flex size-9 items-center justify-center rounded-[5px] bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
+          className="relative hidden sm:flex size-9 items-center justify-center rounded-control bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
         >
           <Mail className="size-4" />
           <span className="absolute -top-1 -right-1 size-4 rounded-full bg-danger text-brand-white text-[9px] font-bold flex items-center justify-center">
@@ -202,7 +202,7 @@ const Topbar = () => {
         <button
           type="button"
           aria-label="Notifications"
-          className="relative flex size-9 items-center justify-center rounded-[5px] bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
+          className="relative flex size-9 items-center justify-center rounded-control bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
         >
           <Bell className="size-4" />
         </button>
@@ -212,7 +212,7 @@ const Topbar = () => {
             type="button"
             onClick={() => navigate('/settings')}
             aria-label="Settings"
-            className="hidden sm:flex size-9 items-center justify-center rounded-[5px] bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
+            className="hidden sm:flex size-9 items-center justify-center rounded-control bg-light-500 text-grey-700 hover:bg-light-800 cursor-pointer transition-colors"
           >
             <Settings className="size-4" />
           </button>
@@ -222,7 +222,7 @@ const Topbar = () => {
         {user && (
           <div
             title={`${user.name} (${ROLE_LABELS[user.role]})`}
-            className="size-9 rounded-[5px] bg-brand-secondary text-brand-white flex items-center justify-center font-bold text-large shrink-0 cursor-pointer"
+            className="size-9 rounded-control bg-brand-secondary text-brand-white flex items-center justify-center font-bold text-large shrink-0 cursor-pointer"
           >
             {user.name.charAt(0).toUpperCase()}
           </div>

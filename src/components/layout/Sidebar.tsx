@@ -1,4 +1,4 @@
-import { ChevronsLeft, ChevronsRight, LogOut, X } from 'lucide-react'
+﻿import { ChevronsLeft, ChevronsRight, LogOut, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Image from '@/components/ui/Image'
@@ -118,7 +118,7 @@ const Sidebar = () => {
           type="button"
           onClick={closeMobile}
           aria-label="Close navigation"
-          className="lg:hidden rounded-[5px] p-1 text-grey-600 hover:bg-light-500"
+          className="lg:hidden rounded-control p-1 text-grey-600 hover:bg-light-500"
         >
           <X className="size-5" />
         </button>
@@ -183,7 +183,7 @@ const Sidebar = () => {
           onClick={handleLogout}
           title={collapsed ? 'Logout' : undefined}
           className={cn(
-            'flex w-full items-center gap-2.5 rounded-[5px] px-3 py-2 text-large font-medium text-grey-700 hover:bg-danger-soft hover:text-danger transition-colors cursor-pointer',
+            'flex w-full items-center gap-2.5 rounded-control px-3 py-2 text-large font-medium text-grey-700 hover:bg-danger-soft hover:text-danger transition-colors cursor-pointer',
             collapsed && 'justify-center px-2',
           )}
         >

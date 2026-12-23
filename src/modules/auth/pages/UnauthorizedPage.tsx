@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+﻿import { useNavigate } from 'react-router-dom'
 import StatusPage from '@/components/shared/StatusPage'
 import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
@@ -20,7 +20,7 @@ const UnauthorizedPage = () => {
           alt="Access restricted illustration"
           containerClassName="w-full max-w-90"
           className="w-full h-auto"
-          skeletonClassName="min-h-60 rounded-[10px]"
+          skeletonClassName="min-h-60 rounded-card"
         />
       }
       title="Access Restricted"

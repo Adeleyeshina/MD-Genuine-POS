@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import type { NavItem } from '@/constants/navigation'
@@ -48,7 +48,7 @@ const SidebarItem = ({
         title={isCollapsed ? item.label : undefined}
         className={({ isActive }) =>
           cn(
-            'flex items-center gap-2.5 rounded-[5px] px-3 py-2 font-medium transition-colors',
+            'flex items-center gap-2.5 rounded-control px-3 py-2 font-medium transition-colors',
             depth === 0 ? 'text-large' : 'text-medium',
             isCollapsed && 'justify-center px-2',
             depth === 0 &&
@@ -95,7 +95,7 @@ const SidebarItem = ({
         onClick={() => onToggle?.(item.label)}
         title={isCollapsed ? item.label : undefined}
         className={cn(
-          'flex items-center justify-between gap-2.5 rounded-[5px] px-3 py-2 font-medium transition-colors cursor-pointer w-full',
+          'flex items-center justify-between gap-2.5 rounded-control px-3 py-2 font-medium transition-colors cursor-pointer w-full',
           depth === 0 ? 'text-large' : 'text-medium',
           isCollapsed && 'justify-center px-2',
           depth === 0 &&

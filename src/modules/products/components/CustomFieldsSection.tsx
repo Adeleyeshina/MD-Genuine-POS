@@ -1,4 +1,4 @@
-import { List } from 'lucide-react'
+﻿import { List } from 'lucide-react'
 import type {
   FieldErrors,
   UseFormRegister,
@@ -29,11 +29,11 @@ const CustomFieldsSection = ({
   return (
     <AccordionCard title="Custom Fields" icon={<List className="size-4" />}>
       <div className="flex flex-col gap-4">
-        <div className="rounded-[10px] bg-light-900 p-3.75 flex flex-wrap items-center gap-4">
+        <div className="rounded-card bg-light-900 p-3.75 flex flex-wrap items-center gap-4">
           <label className="inline-flex items-center gap-2 cursor-pointer text-xlarge text-grey-600">
             <input
               type="checkbox"
-              className="accent-brand-primary size-4 rounded-[5px] cursor-pointer"
+              className="accent-brand-primary size-4 rounded-control cursor-pointer"
               {...register('hasWarranty')}
             />
             <span>Warranties</span>
@@ -42,7 +42,7 @@ const CustomFieldsSection = ({
           <label className="inline-flex items-center gap-2 cursor-pointer text-xlarge text-grey-600">
             <input
               type="checkbox"
-              className="accent-brand-primary size-4 rounded-[5px] cursor-pointer"
+              className="accent-brand-primary size-4 rounded-control cursor-pointer"
               {...register('hasManufacturer')}
             />
             <span>Manufacturer</span>
@@ -51,7 +51,7 @@ const CustomFieldsSection = ({
           <label className="inline-flex items-center gap-2 cursor-pointer text-xlarge text-grey-600">
             <input
               type="checkbox"
-              className="accent-brand-primary size-4 rounded-[5px] cursor-pointer"
+              className="accent-brand-primary size-4 rounded-control cursor-pointer"
               {...register('hasExpiry')}
             />
             <span>Expiry</span>

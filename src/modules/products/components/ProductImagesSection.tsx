@@ -1,4 +1,4 @@
-import { Image as ImageIcon, PlusCircle, Star, X } from 'lucide-react'
+﻿import { Image as ImageIcon, PlusCircle, Star, X } from 'lucide-react'
 import type { ChangeEvent } from 'react'
 import AccordionCard from '@/components/shared/AccordionCard'
 import Image from '@/components/ui/Image'
@@ -30,7 +30,7 @@ const ProductImagesSection = ({
   return (
     <AccordionCard title="Images" icon={<ImageIcon className="size-4" />}>
       <div className="flex flex-wrap items-center gap-4">
-        <label className="size-30 rounded-[10px] border border-dashed border-secondary-soft bg-brand-white flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-brand-primary transition-colors">
+        <label className="size-30 rounded-card border border-dashed border-secondary-soft bg-brand-white flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-brand-primary transition-colors">
           <PlusCircle className="size-4 text-grey-400" />
           <span className="text-large text-grey-300">Add Image</span>
           <input
@@ -49,7 +49,7 @@ const ProductImagesSection = ({
             <div
               key={src}
               className={cn(
-                'relative size-30 rounded-[10px] border bg-light-500 p-1.5 transition-colors',
+                'relative size-30 rounded-card border bg-light-500 p-1.5 transition-colors',
                 isFeatured
                   ? 'border-brand-primary ring-2 ring-brand-primary/20'
                   : 'border-secondary-soft',
@@ -58,8 +58,8 @@ const ProductImagesSection = ({
               <Image
                 src={src}
                 alt={`Product preview ${index + 1}`}
-                containerClassName="size-full rounded-[6px]"
-                className="size-full object-cover rounded-[6px]"
+                containerClassName="size-full rounded-md"
+                className="size-full object-cover rounded-md"
               />
 
               <button
@@ -67,7 +67,7 @@ const ProductImagesSection = ({
                 onClick={() => onSetFeatured(index)}
                 title={isFeatured ? 'Featured image' : 'Set as featured image'}
                 className={cn(
-                  'absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-[4px] px-1.5 py-0.5 text-xsmall font-semibold shadow-xs cursor-pointer transition-colors',
+                  'absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xsmall font-semibold shadow-xs cursor-pointer transition-colors',
                   isFeatured
                     ? 'bg-brand-primary text-brand-white'
                     : 'bg-brand-white/90 text-grey-700 hover:bg-primary-100 hover:text-brand-primary',

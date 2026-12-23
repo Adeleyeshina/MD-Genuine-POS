@@ -1,4 +1,4 @@
-import StatusPage from '@/components/shared/StatusPage'
+﻿import StatusPage from '@/components/shared/StatusPage'
 import Image from '@/components/ui/Image'
 import { useAuthStore } from '../stores/authStore'
 
@@ -17,7 +17,7 @@ const MaintenancePage = () => {
           alt="Under maintenance illustration"
           containerClassName="w-full max-w-120"
           className="w-full h-auto"
-          skeletonClassName="min-h-75 rounded-[10px]"
+          skeletonClassName="min-h-75 rounded-card"
         />
       }
       title="We are Under Maintenance"

@@ -1,4 +1,4 @@
-import Link from '@tiptap/extension-link'
+﻿import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
 import UnderlineExtension from '@tiptap/extension-underline'
 import { EditorContent, useEditor } from '@tiptap/react'
@@ -152,7 +152,7 @@ const RichTextEditor = ({
 
       <div
         className={cn(
-          'rounded-[6px] border bg-brand-white overflow-hidden transition-colors',
+          'rounded-md border bg-brand-white overflow-hidden transition-colors',
           error
             ? 'border-danger focus-within:border-danger'
             : 'border-secondary-soft focus-within:border-brand-primary',
@@ -167,7 +167,7 @@ const RichTextEditor = ({
               aria-label={btnLabel}
               title={btnLabel}
               className={cn(
-                'size-8 rounded-[4px] flex items-center justify-center cursor-pointer transition-colors',
+                'size-8 rounded-sm flex items-center justify-center cursor-pointer transition-colors',
                 isActive
                   ? 'bg-primary-100 text-brand-primary'
                   : 'text-grey-600 hover:bg-light-500 hover:text-grey-900',
@@ -185,14 +185,14 @@ const RichTextEditor = ({
             <button
               type="button"
               aria-label="Attach file"
-              className="size-8 rounded-[4px] flex items-center justify-center text-grey-600 hover:bg-light-500 hover:text-grey-900 cursor-pointer"
+              className="size-8 rounded-sm flex items-center justify-center text-grey-600 hover:bg-light-500 hover:text-grey-900 cursor-pointer"
             >
               <Paperclip className="size-4" />
             </button>
             <button
               type="button"
               aria-label="Insert emoji"
-              className="size-8 rounded-[4px] flex items-center justify-center text-grey-600 hover:bg-light-500 hover:text-grey-900 cursor-pointer"
+              className="size-8 rounded-sm flex items-center justify-center text-grey-600 hover:bg-light-500 hover:text-grey-900 cursor-pointer"
             >
               <Smile className="size-4" />
             </button>
@@ -203,7 +203,7 @@ const RichTextEditor = ({
                 onChange?.('')
               }}
               aria-label="Clear description"
-              className="size-8 rounded-[4px] flex items-center justify-center text-grey-600 hover:bg-danger-soft hover:text-danger cursor-pointer"
+              className="size-8 rounded-sm flex items-center justify-center text-grey-600 hover:bg-danger-soft hover:text-danger cursor-pointer"
             >
               <Trash2 className="size-4" />
             </button>

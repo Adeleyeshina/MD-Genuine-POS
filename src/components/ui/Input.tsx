@@ -1,4 +1,4 @@
-import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
+﻿import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -48,7 +48,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
         <div
           className={cn(
-            'flex items-center gap-2 rounded-[5px] border bg-brand-white px-3 py-2 transition-colors',
+            'flex items-center gap-2 rounded-control border bg-brand-white px-3 py-2 transition-colors',
             error
               ? 'border-danger focus-within:border-danger'
               : 'border-secondary-soft focus-within:border-brand-primary',

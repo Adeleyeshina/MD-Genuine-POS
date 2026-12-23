@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+﻿import { ChevronDown } from 'lucide-react'
 import { forwardRef, type ReactNode, type SelectHTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -57,7 +57,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             className={cn(
-              'w-full h-9.5 appearance-none rounded-[5px] border bg-brand-white pl-3 pr-9 text-large text-grey-900 outline-none transition-colors cursor-pointer',
+              'w-full h-9.5 appearance-none rounded-control border bg-brand-white pl-3 pr-9 text-large text-grey-900 outline-none transition-colors cursor-pointer',
               error
                 ? 'border-danger focus:border-danger'
                 : 'border-secondary-soft focus:border-brand-primary',
