@@ -1,4 +1,4 @@
-export type Role = 'admin' | 'manager' | 'editor' | 'cashier' | 'viewer'
+export type Role = 'admin' | 'staff'
 
 export type Permission =
   | 'dashboard:view'
@@ -37,6 +37,7 @@ export interface AuthUser {
   name: string
   email: string
   role: Role
+  permissions: Array<Permission>
   avatarUrl?: string
   branchId?: string
 }

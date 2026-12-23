@@ -1,6 +1,10 @@
 export { default as PermissionGate } from './components/PermissionGate'
 export { default as ProtectedRoute } from './components/ProtectedRoute'
-export { ROLE_LABELS, ROLE_PERMISSIONS } from './constants/rbac'
+export {
+  ALL_PERMISSIONS,
+  ROLE_LABELS,
+  STAFF_PERMISSION_PRESETS,
+} from './constants/rbac'
 export { default as ComingSoonPage } from './pages/ComingSoonPage'
 export { default as MaintenancePage } from './pages/MaintenancePage'
 export { default as NotFoundPage } from './pages/NotFoundPage'

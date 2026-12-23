@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { ROLE_PERMISSIONS } from '../constants/rbac'
 import type { AuthUser, Permission, Role } from '../types/rbac'
 
 interface AuthState {
@@ -8,6 +7,7 @@ interface AuthState {
   token: string | null
   isAuthenticated: boolean
   setAuth: (user: AuthUser, token: string) => void
+  setPermissions: (permissions: Array<Permission>) => void
   logout: () => void
   hasRole: (roles: Role | Array<Role>) => boolean
   hasPermission: (permission: Permission) => boolean
@@ -28,6 +28,11 @@ export const useAuthStore = create<AuthState>()(
           isAuthenticated: true,
         }),
 
+      setPermissions: (permissions) =>
+        set((state) => ({
+          user: state.user ? { ...state.user, permissions } : null,
+        })),
+
       logout: () =>
         set({
           user: null,
@@ -45,7 +50,7 @@ export const useAuthStore = create<AuthState>()(
         const { user } = get()
         if (!user) return false
         if (user.role === 'admin') return true
-        return ROLE_PERMISSIONS[user.role].includes(permission)
+        return user.permissions?.includes(permission) ?? false
       },
 
       hasAnyPermission: (permissions) => {
