@@ -1,8 +1,16 @@
-﻿import StatusPage from '@/components/shared/StatusPage'
+import { useNavigate } from 'react-router-dom'
+import StatusPage from '@/components/shared/StatusPage'
+import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
 import { useAuthStore } from '../stores/authStore'
 
-const ServerErrorPage = () => {
+interface ServerErrorPageProps {
+  message?: string
+  onRetry?: () => void
+}
+
+const ServerErrorPage = ({ message, onRetry }: ServerErrorPageProps) => {
+  const navigate = useNavigate()
   const hasPermission = useAuthStore((s) => s.hasPermission)
   const homePath = hasPermission('dashboard:view') ? '/dashboard' : '/pos'
   const actionLabel = hasPermission('dashboard:view')
@@ -21,9 +29,31 @@ const ServerErrorPage = () => {
         />
       }
       title="Oops, something went wrong"
-      description="Server Error 500. We apologise and are fixing the problem. Please try again at a later stage"
-      actionLabel={actionLabel}
-      actionTo={homePath}
+      description={
+        message ??
+        'Server Error 500. We apologise and are fixing the problem. Please try again at a later stage'
+      }
+      actionLabel={onRetry ? 'Try Again' : actionLabel}
+      onAction={
+        onRetry
+          ? onRetry
+          : () => {
+              navigate(homePath)
+            }
+      }
+      secondaryAction={
+        onRetry ? (
+          <Button
+            variant="outline"
+            onClick={() => {
+              onRetry()
+              navigate(homePath)
+            }}
+          >
+            {actionLabel}
+          </Button>
+        ) : undefined
+      }
     />
   )
 }

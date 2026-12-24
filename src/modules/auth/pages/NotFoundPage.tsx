@@ -1,4 +1,4 @@
-﻿import StatusPage from '@/components/shared/StatusPage'
+import StatusPage from '@/components/shared/StatusPage'
 import Image from '@/components/ui/Image'
 import { useAuthStore } from '../stores/authStore'
 
