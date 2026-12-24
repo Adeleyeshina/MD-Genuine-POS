@@ -23,6 +23,10 @@ const Sidebar = () => {
 
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
+  const homePath =
+    user?.role === 'admin' || user?.permissions.includes('dashboard:view')
+      ? '/dashboard'
+      : '/pos'
 
   const visibleGroups = useMemo(() => {
     if (!user) return []
@@ -92,7 +96,7 @@ const Sidebar = () => {
         )}
       >
         <Link
-          to="/dashboard"
+          to={homePath}
           onClick={closeMobile}
           className="flex items-center gap-2.5 min-w-0"
         >

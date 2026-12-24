@@ -1,4 +1,35 @@
 import type { SelectOption } from '@/components/ui/Select'
+import type { CreateProductFormValues } from '../types/product'
+
+export const DEFAULT_PRODUCT_VALUES: CreateProductFormValues = {
+  store: '',
+  warehouse: '',
+  name: '',
+  slug: '',
+  sku: '',
+  sellingType: '',
+  category: '',
+  subCategory: '',
+  brand: '',
+  unit: '',
+  itemCode: '',
+  barcodeSymbology: '',
+  description: '',
+  productType: 'single',
+  quantity: '',
+  price: '',
+  taxType: '',
+  discountType: '',
+  discountValue: '',
+  quantityAlert: '',
+  hasWarranty: true,
+  hasManufacturer: true,
+  hasExpiry: true,
+  warranty: '',
+  manufacturer: '',
+  manufacturedDate: '',
+  expiryOn: '',
+}
 
 export const STORE_OPTIONS: Array<SelectOption> = [
   { label: 'Main Branch Store', value: 'main-store' },

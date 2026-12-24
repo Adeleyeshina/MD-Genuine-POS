@@ -1,6 +1,7 @@
 import {
   Bell,
   ChevronDown,
+  Command,
   Mail,
   Maximize,
   Menu,
@@ -10,8 +11,10 @@ import {
   Settings,
   Store,
 } from 'lucide-react'
+import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '@/components/ui/Button'
+import { useKeyboardShortcut } from '@/hooks/useKeyboardShortcut'
 import {
   ALL_PERMISSIONS,
   PermissionGate,
@@ -33,17 +36,17 @@ const PREVIEW_PROFILES: Record<
     permissions: ALL_PERMISSIONS,
   },
   manager: {
-    label: 'Staff â€” Manager Preset',
+    label: 'Staff - Manager Preset',
     role: 'staff',
     permissions: STAFF_PERMISSION_PRESETS.manager.permissions,
   },
   editor: {
-    label: 'Staff â€” Editor Preset',
+    label: 'Staff - Editor Preset',
     role: 'staff',
     permissions: STAFF_PERMISSION_PRESETS.editor.permissions,
   },
   cashier: {
-    label: 'Staff â€” Cashier Preset',
+    label: 'Staff - Cashier Preset',
     role: 'staff',
     permissions: STAFF_PERMISSION_PRESETS.cashier.permissions,
   },
@@ -53,10 +56,20 @@ const isPreviewMode = import.meta.env.VITE_PREVIEW_MODE === 'true'
 
 const Topbar = () => {
   const navigate = useNavigate()
+  const searchInputRef = useRef<HTMLInputElement>(null)
   const user = useAuthStore((s) => s.user)
   const setAuth = useAuthStore((s) => s.setAuth)
   const isHeaderCollapsed = useUiStore((s) => s.isHeaderCollapsed)
   const setMobileSidebarOpen = useUiStore((s) => s.setMobileSidebarOpen)
+
+  useKeyboardShortcut(
+    'k',
+    (e) => {
+      e.preventDefault()
+      searchInputRef.current?.focus()
+    },
+    { ctrlOrMeta: true },
+  )
 
   if (isHeaderCollapsed) return null
 
@@ -107,12 +120,14 @@ const Topbar = () => {
         <div className="hidden md:flex items-center gap-2 h-9.5 w-44 lg:w-64 xl:w-72 rounded-control border border-secondary-soft bg-brand-white px-3 focus-within:border-brand-primary transition-colors">
           <Search className="size-4 text-grey-400 shrink-0" />
           <input
+            ref={searchInputRef}
             type="search"
             placeholder="Search"
             className="w-full min-w-0 bg-transparent text-large text-grey-900 placeholder:text-grey-400 outline-none"
           />
-          <kbd className="hidden lg:inline-block shrink-0 rounded-sm bg-light-700 px-1.5 py-0.5 text-xsmall font-semibold text-grey-600">
-            âŒ˜ K
+          <kbd className="hidden lg:inline-flex items-center gap-0.5 shrink-0 rounded-sm bg-light-700 px-1.5 py-0.5 text-xsmall font-semibold text-grey-600">
+            <Command className="size-2.5" />
+            <span>K</span>
           </kbd>
         </div>
       </div>

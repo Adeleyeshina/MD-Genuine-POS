@@ -10,37 +10,8 @@ import CustomFieldsSection from '../components/CustomFieldsSection'
 import PricingStocksSection from '../components/PricingStocksSection'
 import ProductImagesSection from '../components/ProductImagesSection'
 import ProductInfoSection from '../components/ProductInfoSection'
+import { DEFAULT_PRODUCT_VALUES } from '../constants/productOptions'
 import type { CreateProductFormValues } from '../types/product'
-
-const DEFAULT_VALUES: CreateProductFormValues = {
-  store: '',
-  warehouse: '',
-  name: '',
-  slug: '',
-  sku: '',
-  sellingType: '',
-  category: '',
-  subCategory: '',
-  brand: '',
-  unit: '',
-  itemCode: '',
-  barcodeSymbology: '',
-  description: '',
-  productType: 'single',
-  quantity: '',
-  price: '',
-  taxType: '',
-  discountType: '',
-  discountValue: '',
-  quantityAlert: '',
-  hasWarranty: true,
-  hasManufacturer: true,
-  hasExpiry: true,
-  warranty: '',
-  manufacturer: '',
-  manufacturedDate: '',
-  expiryOn: '',
-}
 
 const CreateProductPage = () => {
   const navigate = useNavigate()
@@ -56,13 +27,13 @@ const CreateProductPage = () => {
     reset,
     formState: { errors },
   } = useForm<CreateProductFormValues>({
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: DEFAULT_PRODUCT_VALUES,
   })
 
   const onSubmit = (data: CreateProductFormValues) => {
     const cleanName = sanitizeInput(data.name)
     toast.success(`Product "${cleanName}" created successfully!`)
-    reset(DEFAULT_VALUES)
+    reset(DEFAULT_PRODUCT_VALUES)
     setImages([])
     setFeaturedImageIndex(0)
   }
@@ -90,7 +61,7 @@ const CreateProductPage = () => {
             <Button
               variant="outline"
               onClick={() => {
-                reset(DEFAULT_VALUES)
+                reset(DEFAULT_PRODUCT_VALUES)
                 setImages([])
                 setFeaturedImageIndex(0)
               }}

@@ -1,53 +1,31 @@
-﻿import { Navigate, Route, Routes } from 'react-router-dom'
-import AppLayout from '@/components/layout/AppLayout'
-import {
-  ComingSoonPage,
-  MaintenancePage,
-  NotFoundPage,
-  ProtectedRoute,
-  ServerErrorPage,
-  UnauthorizedPage,
-} from '@/modules/auth'
-import { CreateProductPage } from '@/modules/products'
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import { MaintenancePage, ServerErrorPage } from '@/modules/auth'
+import AppRoutes from '@/routes/AppRoutes'
+import { useUiStore } from '@/stores/uiStore'
 
 const App = () => {
-  return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+  const { pathname } = useLocation()
+  const apiError = useUiStore((s) => s.apiError)
+  const clearApiError = useUiStore((s) => s.clearApiError)
 
-      <Route element={<AppLayout />}>
-        <Route
-          path="/dashboard"
-          element={
-            <div className="rounded-card bg-brand-white border border-secondary-soft p-6">
-              <h1 className="heading-3 text-grey-900">Dashboard</h1>
-              <p className="text-large text-grey-600 mt-1">
-                Sidebar & AppLayout shell is ready.
-              </p>
-            </div>
-          }
-        />
-        <Route
-          path="/pos"
-          element={
-            <div className="rounded-card bg-brand-white border border-secondary-soft p-6">
-              <h1 className="heading-3 text-grey-900">POS Terminal</h1>
-            </div>
-          }
-        />
+  useEffect(() => {
+    clearApiError()
+  }, [pathname, clearApiError])
 
-        <Route element={<ProtectedRoute permission="products:create" />}>
-          <Route path="/products/create" element={<CreateProductPage />} />
-        </Route>
-      </Route>
+  if (apiError?.status === 500) {
+    return (
+      <ServerErrorPage message={apiError.message} onRetry={clearApiError} />
+    )
+  }
 
-      <Route path="/500" element={<ServerErrorPage />} />
-      <Route path="/maintenance" element={<MaintenancePage />} />
-      <Route path="/coming-soon" element={<ComingSoonPage />} />
-      <Route path="/unauthorized" element={<UnauthorizedPage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-  )
+  if (apiError?.status === 503) {
+    return (
+      <MaintenancePage message={apiError.message} onRetry={clearApiError} />
+    )
+  }
+
+  return <AppRoutes />
 }
 
 export default App
