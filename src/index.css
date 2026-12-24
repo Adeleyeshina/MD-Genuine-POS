@@ -96,6 +96,15 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-brand-white) inset;
+    -webkit-text-fill-color: var(--color-grey-900);
+    transition: background-color 5000s ease-in-out 0s;
+  }
 }
 
 /* Display Typography */
@@ -325,6 +334,15 @@
     background-color: var(--color-brand-light);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-brand-white) inset;
+    -webkit-text-fill-color: var(--color-grey-900);
+    transition: background-color 5000s ease-in-out 0s;
   }
 }
 
