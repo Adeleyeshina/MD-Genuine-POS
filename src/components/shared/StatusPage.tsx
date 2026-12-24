@@ -10,6 +10,7 @@ interface StatusPageProps {
   actionTo?: string
   onAction?: () => void
   secondaryAction?: ReactNode
+  inline?: boolean
 }
 
 const StatusPage = ({
@@ -20,6 +21,7 @@ const StatusPage = ({
   actionTo = '/',
   onAction,
   secondaryAction,
+  inline = false,
 }: StatusPageProps) => {
   const navigate = useNavigate()
 
@@ -32,7 +34,13 @@ const StatusPage = ({
   }
 
   return (
-    <main className="min-h-screen w-full bg-light-500 flex items-center justify-center px-4 py-10">
+    <main
+      className={
+        inline
+          ? 'w-full min-h-[calc(100vh-7.5rem)] bg-brand-white border border-secondary-soft rounded-card flex items-center justify-center px-4 py-10'
+          : 'min-h-screen w-full bg-light-500 flex items-center justify-center px-4 py-10'
+      }
+    >
       <section className="flex flex-col items-center gap-8 max-w-2xl w-full text-center">
         <div className="w-full flex items-center justify-center">
           {illustration}

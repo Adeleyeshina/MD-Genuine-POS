@@ -1,10 +1,14 @@
-﻿import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import StatusPage from '@/components/shared/StatusPage'
 import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
 import { useAuthStore } from '../stores/authStore'
 
-const UnauthorizedPage = () => {
+interface UnauthorizedPageProps {
+  inline?: boolean
+}
+
+const UnauthorizedPage = ({ inline = false }: UnauthorizedPageProps) => {
   const navigate = useNavigate()
   const hasPermission = useAuthStore((s) => s.hasPermission)
   const homePath = hasPermission('dashboard:view') ? '/dashboard' : '/pos'
@@ -14,6 +18,7 @@ const UnauthorizedPage = () => {
 
   return (
     <StatusPage
+      inline={inline}
       illustration={
         <Image
           src="/images/status/error-403.svg"

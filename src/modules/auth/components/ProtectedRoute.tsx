@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import UnauthorizedPage from '../pages/UnauthorizedPage'
 import { useAuthStore } from '../stores/authStore'
 import type { Permission, Role } from '../types/rbac'
 
@@ -7,7 +8,6 @@ interface ProtectedRouteProps {
   anyPermission?: Array<Permission>
   roles?: Role | Array<Role>
   redirectTo?: string
-  unauthorizedTo?: string
 }
 
 const ProtectedRoute = ({
@@ -15,7 +15,6 @@ const ProtectedRoute = ({
   anyPermission,
   roles,
   redirectTo = '/login',
-  unauthorizedTo = '/unauthorized',
 }: ProtectedRouteProps) => {
   const location = useLocation()
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
@@ -27,16 +26,13 @@ const ProtectedRoute = ({
     return <Navigate to={redirectTo} state={{ from: location }} replace />
   }
 
-  if (roles && !hasRole(roles)) {
-    return <Navigate to={unauthorizedTo} replace />
-  }
+  const isAllowed =
+    (!roles || hasRole(roles)) &&
+    (!permission || hasPermission(permission)) &&
+    (!anyPermission || hasAnyPermission(anyPermission))
 
-  if (permission && !hasPermission(permission)) {
-    return <Navigate to={unauthorizedTo} replace />
-  }
-
-  if (anyPermission && !hasAnyPermission(anyPermission)) {
-    return <Navigate to={unauthorizedTo} replace />
+  if (!isAllowed) {
+    return <UnauthorizedPage inline />
   }
 
   return <Outlet />
