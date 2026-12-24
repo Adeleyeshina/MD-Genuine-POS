@@ -1,11 +1,13 @@
 import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
+import { Link } from 'react-router-dom'
 import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
 import Input from '@/components/ui/Input'
 import { sanitizeInput, validateSafeInput } from '@/lib/sanitize'
 import CountdownTimer from '../components/CountdownTimer'
+import { useAuthStore } from '../stores/authStore'
 
 interface SubscribeFormValues {
   email: string
@@ -20,6 +22,9 @@ const SOCIAL_LINKS = [
 ]
 
 const ComingSoonPage = () => {
+  const hasPermission = useAuthStore((s) => s.hasPermission)
+  const homePath = hasPermission('dashboard:view') ? '/dashboard' : '/pos'
+
   const targetDate = useMemo(() => {
     const date = new Date()
     date.setDate(date.getDate() + 54)
@@ -50,12 +55,19 @@ const ComingSoonPage = () => {
       />
 
       <section className="relative z-10 w-full max-w-200 rounded-card bg-brand-white/95 backdrop-blur-xs p-6 sm:p-10 flex flex-col items-center gap-8 sm:gap-10 text-center shadow-lg">
-        <Image
-          src="/images/icons/brand-mark.svg"
-          alt="MD Genuine POS"
-          containerClassName="size-16 shrink-0"
-          className="size-full object-contain"
-        />
+        <Link
+          to={homePath}
+          aria-label="Go to home"
+          title="Back to Home"
+          className="hover:opacity-90 transition-opacity"
+        >
+          <Image
+            src="/images/icons/brand-mark.svg"
+            alt="MD Genuine POS"
+            containerClassName="size-16 shrink-0"
+            className="size-full object-contain"
+          />
+        </Link>
 
         <div className="flex flex-col items-center gap-1">
           <p className="heading-2 text-grey-600">Our Website is</p>
