@@ -12,7 +12,6 @@ interface PlaceholderEntry {
 // Temporary demo placeholders for sidebar links whose modules are not built yet.
 // Each will be remove  here when its real `src/modules/<module>/routes.tsx` is created.
 const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
-  { path: '/dashboard/sales', title: 'Sales Dashboard', permission: 'dashboard:view' },
   { path: '/super-admin', title: 'Super Admin Overview', roles: ['admin'] },
   { path: '/pos', title: 'POS Terminal', permission: 'pos:access' },
 
