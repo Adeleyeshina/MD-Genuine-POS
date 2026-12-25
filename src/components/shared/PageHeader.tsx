@@ -14,6 +14,7 @@ interface PageHeaderProps {
   subtitle?: string
   breadcrumbs?: Array<BreadcrumbItem>
   showCollapseHeader?: boolean
+  leadingActions?: ReactNode
   actions?: ReactNode
 }
 
@@ -22,6 +23,7 @@ const PageHeader = ({
   subtitle,
   breadcrumbs,
   showCollapseHeader = false,
+  leadingActions,
   actions,
 }: PageHeaderProps) => {
   const isHeaderCollapsed = useUiStore((s) => s.isHeaderCollapsed)
@@ -65,24 +67,35 @@ const PageHeader = ({
         )}
       </div>
 
-      {(actions || showCollapseHeader) && (
-        <div className="flex flex-wrap items-center gap-2">
-          {showCollapseHeader && (
-            <Button
-              variant="outline"
-              onClick={toggleHeaderCollapse}
-              aria-label={isHeaderCollapsed ? 'Expand header' : 'Collapse header'}
-              title={isHeaderCollapsed ? 'Expand header' : 'Collapse header'}
-              className="size-8.5 p-0"
-            >
-              {isHeaderCollapsed ? (
-                <ChevronDown className="size-4" />
-              ) : (
-                <ChevronUp className="size-4" />
+      {(leadingActions || actions || showCollapseHeader) && (
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+          {(leadingActions || showCollapseHeader) && (
+            <div className="flex items-center gap-2">
+              {leadingActions}
+              {showCollapseHeader && (
+                <Button
+                  variant="outline"
+                  onClick={toggleHeaderCollapse}
+                  aria-label={
+                    isHeaderCollapsed ? 'Expand header' : 'Collapse header'
+                  }
+                  title={isHeaderCollapsed ? 'Expand header' : 'Collapse header'}
+                  className="size-8.5 p-0"
+                >
+                  {isHeaderCollapsed ? (
+                    <ChevronDown className="size-4" />
+                  ) : (
+                    <ChevronUp className="size-4" />
+                  )}
+                </Button>
               )}
-            </Button>
+            </div>
           )}
-          {actions}
+          {actions && (
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              {actions}
+            </div>
+          )}
         </div>
       )}
     </div>

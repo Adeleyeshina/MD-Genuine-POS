@@ -7,6 +7,7 @@ export interface TableColumn<T> {
   key: string
   header: string
   className?: string
+  stickyRight?: boolean
   render: (row: T) => ReactNode
 }
 
@@ -116,13 +117,15 @@ function DataTable<T>({
 
       <div className="overflow-auto min-h-96 max-h-[calc(100vh-19rem)]">
         <table className="w-full text-left border-collapse">
-          <thead className="sticky top-0 z-10 bg-light-500">
+          <thead className="sticky top-0 z-20 bg-light-500">
             <tr className="border-b border-secondary-soft">
               {columns.map((col) => (
                 <th
                   key={col.key}
                   className={cn(
                     'px-4 py-3 text-medium font-semibold text-grey-900 whitespace-nowrap',
+                    col.stickyRight &&
+                      'sticky right-0 z-20 bg-light-500 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.06)]',
                     col.className,
                   )}
                 >
@@ -162,13 +165,15 @@ function DataTable<T>({
               visibleRows.map((row) => (
                 <tr
                   key={keyExtractor(row)}
-                  className="hover:bg-light-300 transition-colors"
+                  className="group hover:bg-light-300 transition-colors"
                 >
                   {columns.map((col) => (
                     <td
                       key={col.key}
                       className={cn(
                         'px-4 py-3 text-large text-grey-700 align-middle',
+                        col.stickyRight &&
+                          'sticky right-0 z-10 bg-brand-white group-hover:bg-light-300 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.06)] transition-colors',
                         col.className,
                       )}
                     >
