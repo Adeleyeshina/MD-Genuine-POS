@@ -2,20 +2,57 @@ import { ArrowLeft, RotateCw } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
+import EmptyState from '@/components/shared/EmptyState'
 import PageHeader from '@/components/shared/PageHeader'
 import Button from '@/components/ui/Button'
 import { sanitizeInput } from '@/lib/sanitize'
+import { useAuthStore } from '@/modules/auth'
 import CustomFieldsSection from '../components/CustomFieldsSection'
 import PricingStocksSection from '../components/PricingStocksSection'
 import ProductImagesSection from '../components/ProductImagesSection'
 import ProductInfoSection from '../components/ProductInfoSection'
 import { DEFAULT_PRODUCT_VALUES } from '../constants/productOptions'
-import type { CreateProductFormValues } from '../types/product'
+import { useProductStore } from '../stores/productStore'
+import type { CreateProductFormValues, Product } from '../types/product'
 
-const CreateProductPage = () => {
+const mapProductToFormValues = (
+  product: Product,
+): CreateProductFormValues => ({
+  ...DEFAULT_PRODUCT_VALUES,
+  store: product.store,
+  warehouse: product.warehouse,
+  name: product.name,
+  slug: product.slug,
+  sku: product.sku,
+  category: product.category,
+  subCategory: product.subCategory,
+  brand: product.brand,
+  unit: product.unit,
+  description: product.description ?? '',
+  quantity: String(product.qty),
+  price: String(product.price),
+  quantityAlert: String(product.qtyAlert),
+})
+
+interface ProductFormViewProps {
+  existingProduct?: Product
+}
+
+const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
+  const isEditMode = Boolean(existingProduct)
   const navigate = useNavigate()
-  const [images, setImages] = useState<Array<string>>([])
+  const user = useAuthStore((s) => s.user)
+  const addProduct = useProductStore((s) => s.addProduct)
+  const updateProduct = useProductStore((s) => s.updateProduct)
+
+  const initialValues = existingProduct
+    ? mapProductToFormValues(existingProduct)
+    : DEFAULT_PRODUCT_VALUES
+
+  const [images, setImages] = useState<Array<string>>(() =>
+    existingProduct?.image ? [existingProduct.image] : [],
+  )
   const [featuredImageIndex, setFeaturedImageIndex] = useState(0)
 
   const {
@@ -27,15 +64,42 @@ const CreateProductPage = () => {
     reset,
     formState: { errors },
   } = useForm<CreateProductFormValues>({
-    defaultValues: DEFAULT_PRODUCT_VALUES,
+    defaultValues: initialValues,
   })
 
   const onSubmit = (data: CreateProductFormValues) => {
     const cleanName = sanitizeInput(data.name)
+    const payload = {
+      sku: sanitizeInput(data.sku),
+      name: cleanName,
+      slug: sanitizeInput(data.slug),
+      category: data.category,
+      subCategory: data.subCategory,
+      brand: data.brand,
+      price: Number(data.price) || 0,
+      unit: data.unit,
+      qty: Number(data.quantity) || 0,
+      qtyAlert: Number(data.quantityAlert) || 0,
+      store: data.store,
+      warehouse: data.warehouse,
+      createdBy: existingProduct?.createdBy ?? user?.name ?? 'Admin',
+      image: images[featuredImageIndex],
+      description: data.description,
+    }
+
+    if (isEditMode && existingProduct) {
+      updateProduct(existingProduct.id, payload)
+      toast.success(`Product "${cleanName}" updated successfully!`)
+      navigate('/products')
+      return
+    }
+
+    addProduct(payload)
     toast.success(`Product "${cleanName}" created successfully!`)
     reset(DEFAULT_PRODUCT_VALUES)
     setImages([])
     setFeaturedImageIndex(0)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleRemoveImage = (idx: number) => {
@@ -50,10 +114,11 @@ const CreateProductPage = () => {
   return (
     <div className="flex flex-col">
       <PageHeader
-        title="Create Product"
+        title={isEditMode ? 'Edit Product' : 'Create Product'}
         breadcrumbs={[
           { label: 'Dashboard', to: '/dashboard' },
-          { label: 'Create Product' },
+          { label: 'Products', to: '/products' },
+          { label: isEditMode ? 'Edit Product' : 'Create Product' },
         ]}
         showCollapseHeader
         actions={
@@ -61,8 +126,8 @@ const CreateProductPage = () => {
             <Button
               variant="outline"
               onClick={() => {
-                reset(DEFAULT_PRODUCT_VALUES)
-                setImages([])
+                reset(initialValues)
+                setImages(existingProduct?.image ? [existingProduct.image] : [])
                 setFeaturedImageIndex(0)
               }}
               aria-label="Reset form"
@@ -117,10 +182,39 @@ const CreateProductPage = () => {
           <Button variant="secondary" onClick={() => navigate('/products')}>
             Cancel
           </Button>
-          <Button type="submit">Add Product</Button>
+          <Button type="submit">
+            {isEditMode ? 'Save Changes' : 'Add Product'}
+          </Button>
         </div>
       </form>
     </div>
+  )
+}
+
+const CreateProductPage = () => {
+  const { id } = useParams<{ id: string }>()
+  const navigate = useNavigate()
+  const products = useProductStore((s) => s.products)
+  const existingProduct = id ? products.find((p) => p.id === id) : undefined
+
+  if (id && !existingProduct) {
+    return (
+      <div className="py-12">
+        <EmptyState
+          title="Product Not Found"
+          description="The product you are trying to edit could not be found."
+          actionLabel="Back to Products"
+          onAction={() => navigate('/products')}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <ProductFormView
+      key={existingProduct?.id ?? 'create'}
+      existingProduct={existingProduct}
+    />
   )
 }
 

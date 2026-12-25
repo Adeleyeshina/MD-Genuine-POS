@@ -26,8 +26,7 @@ const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
   { path: '/promo/gift-cards', title: 'Gift Cards', permission: 'promo:view' },
   { path: '/promo/discounts', title: 'Discounts', permission: 'promo:view' },
 
-  // Products & Catalog (excluding /products/create which is already built)
-  { path: '/products', title: 'Products', permission: 'products:view' },
+  // Products & Catalog (excluding /products and /products/create which are built)
   { path: '/products/categories', title: 'Categories', permission: 'products:view' },
   { path: '/products/sub-categories', title: 'Sub Categories', permission: 'products:view' },
   { path: '/products/brands', title: 'Brands', permission: 'products:view' },
