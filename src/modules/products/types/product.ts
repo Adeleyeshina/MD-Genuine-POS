@@ -1,5 +1,24 @@
 export type ProductType = 'single' | 'variable'
 
+export interface Product {
+  id: string
+  sku: string
+  name: string
+  slug: string
+  category: string
+  subCategory: string
+  brand: string
+  price: number
+  unit: string
+  qty: number
+  qtyAlert: number
+  store: string
+  warehouse: string
+  createdBy: string
+  image?: string
+  description?: string
+}
+
 export interface CreateProductFormValues {
   store: string
   warehouse: string
