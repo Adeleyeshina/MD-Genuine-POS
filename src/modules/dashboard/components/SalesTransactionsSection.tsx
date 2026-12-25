@@ -43,8 +43,11 @@ const STATUS_BADGE_VARIANT: Record<
   Draft: 'danger',
 }
 
+const CURRENT_YEAR = new Date().getFullYear()
+const YEAR_OPTIONS = [String(CURRENT_YEAR), String(CURRENT_YEAR - 1)]
+
 const SalesTransactionsSection = () => {
-  const [year, setYear] = useState('2025')
+  const [year, setYear] = useState(YEAR_OPTIONS[0])
   const [activeTab, setActiveTab] = useState<TransactionTab>('Sale')
 
   const visibleTransactions = useMemo(
@@ -69,8 +72,11 @@ const SalesTransactionsSection = () => {
             onChange={(e) => setYear(e.target.value)}
             className="h-8 rounded-control border border-secondary-soft bg-brand-white px-2.5 text-small text-grey-700 outline-none cursor-pointer"
           >
-            <option value="2025">2025</option>
-            <option value="2024">2024</option>
+            {YEAR_OPTIONS.map((yr) => (
+              <option key={yr} value={yr}>
+                {yr}
+              </option>
+            ))}
           </select>
         </div>
 

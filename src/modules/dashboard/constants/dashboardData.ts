@@ -1,10 +1,14 @@
 import type {
+  BestSellerItem,
   CategoryShareItem,
+  CountrySalesItem,
   FinancialKpi,
   OrderHeatmapRow,
   RecentSaleItem,
+  SalesAnalyticsPoint,
   SalesPeriod,
   SalesPurchasePoint,
+  SalesRecentTransaction,
   SalesStatisticPoint,
   SummaryKpi,
   TopCustomerItem,
@@ -12,11 +16,13 @@ import type {
   TransactionRow,
 } from '../types/dashboard'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export const DATE_RANGE_OPTIONS: Array<string> = [
-  '01 Jan 2025 - 07 Jan 2025',
-  '08 Jan 2025 - 14 Jan 2025',
-  '01 Jan 2025 - 31 Jan 2025',
-  'This Year (2025)',
+  `01 Jan ${CURRENT_YEAR} - 07 Jan ${CURRENT_YEAR}`,
+  `08 Jan ${CURRENT_YEAR} - 14 Jan ${CURRENT_YEAR}`,
+  `01 Jan ${CURRENT_YEAR} - 31 Jan ${CURRENT_YEAR}`,
+  `This Year (${CURRENT_YEAR})`,
 ]
 
 export const SUMMARY_KPIS: Array<SummaryKpi> = [
@@ -230,7 +236,7 @@ export const RECENT_SALES: Array<RecentSaleItem> = [
     name: 'Parachute Down Duvet',
     category: 'Health',
     price: 69,
-    date: '15 Jan 2025',
+    date: `15 Jan ${CURRENT_YEAR}`,
     status: 'Onhold',
   },
   {
@@ -238,7 +244,7 @@ export const RECENT_SALES: Array<RecentSaleItem> = [
     name: 'YETI Rambler Tumbler',
     category: 'Sports',
     price: 65,
-    date: '12 Jan 2025',
+    date: `12 Jan ${CURRENT_YEAR}`,
     status: 'Processing',
   },
   {
@@ -246,7 +252,7 @@ export const RECENT_SALES: Array<RecentSaleItem> = [
     name: 'Osmo Genius Starter Kit',
     category: 'Lifestyles',
     price: 87.56,
-    date: '11 Jan 2025',
+    date: `11 Jan ${CURRENT_YEAR}`,
     status: 'Completed',
   },
 ]
@@ -269,7 +275,7 @@ export const SALES_STATISTICS_DATA: Array<SalesStatisticPoint> = [
 export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   {
     id: 'tr-1',
-    date: '24 May 2025',
+    date: `24 May ${CURRENT_YEAR}`,
     customer: 'Andrea Willer',
     reference: '#114589',
     status: 'Completed',
@@ -278,7 +284,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-2',
-    date: '23 May 2025',
+    date: `23 May ${CURRENT_YEAR}`,
     customer: 'Timothy Sands',
     reference: '#114589',
     status: 'Completed',
@@ -287,7 +293,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-3',
-    date: '22 May 2025',
+    date: `22 May ${CURRENT_YEAR}`,
     customer: 'Bonnie Rodrigues',
     reference: '#114589',
     status: 'Draft',
@@ -296,7 +302,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-4',
-    date: '21 May 2025',
+    date: `21 May ${CURRENT_YEAR}`,
     customer: 'Randy McCree',
     reference: '#114589',
     status: 'Completed',
@@ -305,7 +311,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-5',
-    date: '20 May 2025',
+    date: `20 May ${CURRENT_YEAR}`,
     customer: 'Electro Mart Supply',
     reference: '#PO-8821',
     status: 'Completed',
@@ -314,7 +320,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-6',
-    date: '19 May 2025',
+    date: `19 May ${CURRENT_YEAR}`,
     customer: 'Prime Bazaar',
     reference: '#PO-8820',
     status: 'Processing',
@@ -323,7 +329,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-7',
-    date: '18 May 2025',
+    date: `18 May ${CURRENT_YEAR}`,
     customer: 'Carlos Curran',
     reference: '#QT-3012',
     status: 'Onhold',
@@ -332,7 +338,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-8',
-    date: '17 May 2025',
+    date: `17 May ${CURRENT_YEAR}`,
     customer: 'Warehouse Utilities',
     reference: '#EX-904',
     status: 'Completed',
@@ -341,7 +347,7 @@ export const RECENT_TRANSACTIONS: Array<TransactionRow> = [
   },
   {
     id: 'tr-9',
-    date: '16 May 2025',
+    date: `16 May ${CURRENT_YEAR}`,
     customer: 'Stan Gaunter',
     reference: '#INV-4421',
     status: 'Completed',
@@ -412,4 +418,85 @@ export const ORDER_HEATMAP_ROWS: Array<OrderHeatmapRow> = [
   { hour: '6 am', values: [35, 55, 65, 180, 88, 70, 45] },
   { hour: '4 am', values: [42, 58, 74, 62, 50, 48, 38] },
   { hour: '2 am', values: [205, 230, 145, 190, 210, 130, 85] },
+]
+
+export const BEST_SELLERS: Array<BestSellerItem> = [
+  { id: 'bs-1', name: 'Lobar Handy', price: 260, sales: 6547 },
+  { id: 'bs-2', name: 'Bold V3.2', price: 1474, sales: 3474 },
+  { id: 'bs-3', name: 'Lenovo 3rd Generation', price: 8784, sales: 1478 },
+  { id: 'bs-4', name: 'Apple Series 5 Watch', price: 3240, sales: 987 },
+  { id: 'bs-5', name: 'Amazon Echo Dot', price: 597, sales: 784 },
+]
+
+export const SALES_RECENT_TRANSACTIONS: Array<SalesRecentTransaction> = [
+  {
+    id: 'srt-1',
+    index: 1,
+    product: 'Lobar Handy',
+    timeAgo: '15 Mins',
+    paymentMethod: 'Paypal',
+    reference: '#416645453773',
+    status: 'Success',
+    amount: 1099,
+  },
+  {
+    id: 'srt-2',
+    index: 2,
+    product: 'Red Premium Handy',
+    timeAgo: '15 Mins',
+    paymentMethod: 'Apple Pay',
+    reference: '#147784454554',
+    status: 'Cancelled',
+    amount: 600.55,
+  },
+  {
+    id: 'srt-3',
+    index: 3,
+    product: 'Iphone 14 Pro',
+    timeAgo: '15 Mins',
+    paymentMethod: 'Stripe',
+    reference: '#147784454554',
+    status: 'Pending',
+    amount: 200.1,
+  },
+  {
+    id: 'srt-4',
+    index: 4,
+    product: 'Black Slim 200',
+    timeAgo: '15 Mins',
+    paymentMethod: 'PayU',
+    reference: '#147784454554',
+    status: 'Success',
+    amount: 1569,
+  },
+  {
+    id: 'srt-5',
+    index: 5,
+    product: 'Woodcraft Sandal',
+    timeAgo: '15 Mins',
+    paymentMethod: 'Paytm',
+    reference: '#147784454554',
+    status: 'Success',
+    amount: 1478,
+  },
+]
+
+export const SALES_ANALYTICS_DATA: Array<SalesAnalyticsPoint> = [
+  { month: 'Jan', amount: 25000 },
+  { month: 'Feb', amount: 30000 },
+  { month: 'Mar', amount: 18000 },
+  { month: 'Apr', amount: 21500 },
+  { month: 'May', amount: 20000 },
+  { month: 'Jun', amount: 30500 },
+  { month: 'Jul', amount: 20500 },
+  { month: 'Aug', amount: 19000 },
+  { month: 'Sep', amount: 17500 },
+]
+
+export const COUNTRY_SALES_DATA: Array<CountrySalesItem> = [
+  { country: 'Africa', sales: 3455, percentage: 78 },
+  { country: 'United States', sales: 2890, percentage: 64 },
+  { country: 'United Kingdom', sales: 2140, percentage: 48 },
+  { country: 'Germany', sales: 1680, percentage: 38 },
+  { country: 'Canada', sales: 1240, percentage: 28 },
 ]

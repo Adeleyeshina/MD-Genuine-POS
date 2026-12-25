@@ -99,3 +99,32 @@ export interface OrderHeatmapRow {
   hour: string
   values: Array<number>
 }
+
+export interface BestSellerItem {
+  id: string
+  name: string
+  price: number
+  sales: number
+}
+
+export interface SalesRecentTransaction {
+  id: string
+  index: number
+  product: string
+  timeAgo: string
+  paymentMethod: string
+  reference: string
+  status: 'Success' | 'Cancelled' | 'Pending'
+  amount: number
+}
+
+export interface SalesAnalyticsPoint {
+  month: string
+  amount: number
+}
+
+export interface CountrySalesItem {
+  country: string
+  sales: number
+  percentage: number
+}
