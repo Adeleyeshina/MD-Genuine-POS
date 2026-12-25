@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '@/components/layout/AppLayout'
 import { authRoutes, NotFoundPage } from '@/modules/auth'
+import { dashboardRoutes } from '@/modules/dashboard'
 import { inventoryRoutes } from '@/modules/inventory'
 import { productRoutes } from '@/modules/products'
 import { staffRoutes } from '@/modules/staff'
@@ -12,6 +13,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
       <Route element={<AppLayout />}>
+        {dashboardRoutes}
         {productRoutes}
         {inventoryRoutes}
         {staffRoutes}
