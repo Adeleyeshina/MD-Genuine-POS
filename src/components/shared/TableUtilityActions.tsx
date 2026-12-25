@@ -1,12 +1,13 @@
-import { RotateCw } from 'lucide-react'
+import RefreshButton from '@/components/shared/RefreshButton'
 import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
 
 interface TableUtilityActionsProps {
   onExportPdf?: () => void
   onExportExcel?: () => void
-  onRefresh?: () => void
+  onRefresh?: () => unknown
   isExporting?: boolean
+  isRefreshing?: boolean
 }
 
 const TableUtilityActions = ({
@@ -14,6 +15,7 @@ const TableUtilityActions = ({
   onExportExcel,
   onRefresh,
   isExporting = false,
+  isRefreshing = false,
 }: TableUtilityActionsProps) => (
   <>
     {onExportPdf && (
@@ -53,15 +55,7 @@ const TableUtilityActions = ({
     )}
 
     {onRefresh && (
-      <Button
-        variant="outline"
-        onClick={onRefresh}
-        aria-label="Refresh"
-        title="Refresh"
-        className="size-8.5 p-0"
-      >
-        <RotateCw className="size-4" />
-      </Button>
+      <RefreshButton onClick={onRefresh} isRefreshing={isRefreshing} />
     )}
   </>
 )
