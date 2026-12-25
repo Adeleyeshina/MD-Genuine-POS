@@ -39,7 +39,6 @@ const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
   // Stock & Purchases
   { path: '/stock', title: 'Manage Stock', permission: 'inventory:view' },
   { path: '/inventory/expired', title: 'Expired Products', permission: 'inventory:view' },
-  { path: '/inventory/low-stock', title: 'Low Stocks', permission: 'inventory:view' },
   { path: '/stock/adjustment', title: 'Stock Adjustment', permission: 'inventory:adjust' },
   { path: '/stock/transfer', title: 'Stock Transfer', permission: 'inventory:transfer' },
   { path: '/purchases', title: 'Purchases', permission: 'purchases:view' },

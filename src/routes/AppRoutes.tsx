@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '@/components/layout/AppLayout'
 import { authRoutes, NotFoundPage } from '@/modules/auth'
+import { inventoryRoutes } from '@/modules/inventory'
 import { productRoutes } from '@/modules/products'
 import { staffRoutes } from '@/modules/staff'
 import { placeholderRoutes } from './placeholderRoutes'
@@ -12,6 +13,7 @@ const AppRoutes = () => {
 
       <Route element={<AppLayout />}>
         {productRoutes}
+        {inventoryRoutes}
         {staffRoutes}
         {placeholderRoutes}
       </Route>
