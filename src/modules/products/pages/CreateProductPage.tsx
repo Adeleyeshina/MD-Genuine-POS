@@ -1,10 +1,11 @@
-import { ArrowLeft, RotateCw } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { useNavigate, useParams } from 'react-router-dom'
 import EmptyState from '@/components/shared/EmptyState'
 import PageHeader from '@/components/shared/PageHeader'
+import RefreshButton from '@/components/shared/RefreshButton'
 import Button from '@/components/ui/Button'
 import { sanitizeInput } from '@/lib/sanitize'
 import { useAuthStore } from '@/modules/auth'
@@ -123,18 +124,15 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
         showCollapseHeader
         actions={
           <>
-            <Button
-              variant="outline"
+            <RefreshButton
               onClick={() => {
                 reset(initialValues)
                 setImages(existingProduct?.image ? [existingProduct.image] : [])
                 setFeaturedImageIndex(0)
               }}
-              aria-label="Reset form"
-              className="size-8.5 p-0"
-            >
-              <RotateCw className="size-4" />
-            </Button>
+              ariaLabel="Reset form"
+              title="Reset form"
+            />
             <Button
               variant="secondary"
               onClick={() => navigate('/products')}

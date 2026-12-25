@@ -1,12 +1,7 @@
-import {
-  ArrowUpRight,
-  Calendar,
-  ChevronDown,
-  ChevronUp,
-  RotateCw,
-} from 'lucide-react'
+import { ArrowUpRight, Calendar, ChevronDown, ChevronUp } from 'lucide-react'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import RefreshButton from '@/components/shared/RefreshButton'
 import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
 import { useAuthStore } from '@/modules/auth'
@@ -46,15 +41,11 @@ const SalesDashboardHeader = () => {
             </select>
           </div>
 
-          <Button
-            variant="outline"
+          <RefreshButton
             onClick={() => toast.success('Sales dashboard refreshed')}
-            aria-label="Refresh sales dashboard"
-            title="Refresh"
-            className="size-9 p-0"
-          >
-            <RotateCw className="size-4" />
-          </Button>
+            ariaLabel="Refresh sales dashboard"
+            className="size-9"
+          />
 
           <Button
             variant="outline"
@@ -97,14 +88,12 @@ const SalesDashboardHeader = () => {
         </div>
 
         <div className="rounded-card bg-sales-accent p-5 text-brand-white relative flex flex-col justify-between">
-          <button
-            type="button"
+          <RefreshButton
+            variant="ghost"
             onClick={() => toast.success('Total sales refreshed')}
-            aria-label="Refresh total sales"
-            className="absolute top-4 right-4 text-brand-white/80 hover:text-brand-white cursor-pointer"
-          >
-            <RotateCw className="size-4" />
-          </button>
+            ariaLabel="Refresh total sales"
+            className="absolute top-4 right-4 text-brand-white/80 hover:text-brand-white"
+          />
 
           <Image
             src="/images/dashboard/total-sales-icon.svg"
@@ -121,14 +110,12 @@ const SalesDashboardHeader = () => {
         </div>
 
         <div className="rounded-card bg-brand-secondary p-5 text-brand-white relative flex flex-col justify-between">
-          <button
-            type="button"
+          <RefreshButton
+            variant="ghost"
             onClick={() => toast.success('Purchased goods refreshed')}
-            aria-label="Refresh purchased goods"
-            className="absolute top-4 right-4 text-brand-white/80 hover:text-brand-white cursor-pointer"
-          >
-            <RotateCw className="size-4" />
-          </button>
+            ariaLabel="Refresh purchased goods"
+            className="absolute top-4 right-4 text-brand-white/80 hover:text-brand-white"
+          />
 
           <Image
             src="/images/dashboard/purchased-goods-icon.svg"
