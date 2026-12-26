@@ -185,6 +185,15 @@ const SalesPurchaseSection = () => {
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
                   </Pie>
+                  <Tooltip
+                    formatter={(value) => Number(value).toLocaleString()}
+                    contentStyle={{
+                      borderRadius: '5px',
+                      border: '1px solid #e6eaed',
+                      fontSize: '12px',
+                      padding: '4px 10px',
+                    }}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>

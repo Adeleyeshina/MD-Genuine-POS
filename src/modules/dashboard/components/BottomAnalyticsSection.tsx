@@ -107,7 +107,15 @@ const BottomAnalyticsSection = () => {
                       <Cell key={cat.name} fill={cat.color} />
                     ))}
                   </Pie>
-                  <Tooltip />
+                  <Tooltip
+                    formatter={(value) => `${Number(value).toLocaleString()} Sales`}
+                    contentStyle={{
+                      borderRadius: '5px',
+                      border: '1px solid #e6eaed',
+                      fontSize: '12px',
+                      padding: '4px 10px',
+                    }}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>
