@@ -14,24 +14,24 @@ const SalesDashboardHeader = () => {
   const toggleHeaderCollapse = useUiStore((s) => s.toggleHeaderCollapse)
   const [selectedRange, setSelectedRange] = useState(DATE_RANGE_OPTIONS[0])
 
+  const displayName = user?.name?.replace(/\s*\(.*\)$/, '') ?? 'Admin'
+
   return (
     <div className="flex flex-col gap-5">
       <div className="rounded-card border border-secondary-soft bg-brand-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xlarge font-medium text-grey-700">
-          <span className="font-bold text-grey-900">
-            Hi {user?.name ?? 'Admin'},
-          </span>{' '}
+          <span className="font-bold text-grey-900">Hi {displayName},</span>{' '}
           here&apos;s what&apos;s happening with your store today.
         </p>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 h-9 rounded-control border border-secondary-soft bg-brand-white px-3">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-2 h-9 flex-1 sm:flex-initial min-w-0 rounded-control border border-secondary-soft bg-brand-white px-3">
             <Calendar className="size-4 text-grey-500 shrink-0" />
             <select
               aria-label="Sales dashboard date range"
               value={selectedRange}
               onChange={(e) => setSelectedRange(e.target.value)}
-              className="bg-transparent text-medium text-grey-700 outline-none cursor-pointer"
+              className="w-full min-w-0 bg-transparent text-medium text-grey-700 outline-none cursor-pointer truncate"
             >
               {DATE_RANGE_OPTIONS.map((range) => (
                 <option key={range} value={range}>
@@ -44,7 +44,7 @@ const SalesDashboardHeader = () => {
           <RefreshButton
             onClick={() => toast.success('Sales dashboard refreshed')}
             ariaLabel="Refresh sales dashboard"
-            className="size-9"
+            className="size-9 shrink-0"
           />
 
           <Button
@@ -52,7 +52,7 @@ const SalesDashboardHeader = () => {
             onClick={toggleHeaderCollapse}
             aria-label={isHeaderCollapsed ? 'Expand header' : 'Collapse header'}
             title={isHeaderCollapsed ? 'Expand header' : 'Collapse header'}
-            className="size-9 p-0"
+            className="size-9 p-0 shrink-0"
           >
             {isHeaderCollapsed ? (
               <ChevronDown className="size-4" />
@@ -64,25 +64,25 @@ const SalesDashboardHeader = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-        <div className="lg:col-span-2 rounded-card border border-secondary-soft bg-brand-white p-5 flex items-center justify-between gap-4">
-          <div>
+        <div className="lg:col-span-2 rounded-card border border-secondary-soft bg-brand-white p-5 flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <p className="text-large font-medium text-brand-primary">
               Weekly Earning
             </p>
             <p className="heading-3 text-grey-900 mt-1">$95000.45</p>
-            <p className="flex items-center gap-1 text-medium text-grey-600 mt-2">
-              <span className="inline-flex items-center gap-0.5 font-semibold text-success">
+            <p className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-small sm:text-medium text-grey-600 mt-2">
+              <span className="inline-flex items-center gap-0.5 font-semibold text-success whitespace-nowrap shrink-0">
                 <ArrowUpRight className="size-3.5" />
                 48%
               </span>
-              increase compare to last week
+              <span>increase compare to last week</span>
             </p>
           </div>
 
           <Image
             src="/images/dashboard/weekly-earning.png"
             alt="Weekly Earning"
-            containerClassName="size-20 shrink-0"
+            containerClassName="size-16 sm:size-20 shrink-0"
             className="size-full object-contain"
           />
         </div>
