@@ -1,6 +1,6 @@
-﻿import { Image as ImageIcon, PlusCircle, Star, X } from 'lucide-react'
-import type { ChangeEvent } from 'react'
+import { Image as ImageIcon, PlusCircle, Star, X } from 'lucide-react'
 import AccordionCard from '@/components/shared/AccordionCard'
+import FileDropzone from '@/components/shared/FileDropzone'
 import Image from '@/components/ui/Image'
 import { cn } from '@/lib/utils'
 
@@ -19,28 +19,24 @@ const ProductImagesSection = ({
   onRemoveImage,
   onSetFeatured,
 }: ProductImagesSectionProps) => {
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? [])
-    if (files.length === 0) return
-    const urls = files.map((file) => URL.createObjectURL(file))
+  const handleFilesSelected = (files: Array<File>) => {
+    const imageFiles = files.filter((file) => file.type.startsWith('image/'))
+    if (imageFiles.length === 0) return
+    const urls = imageFiles.map((file) => URL.createObjectURL(file))
     onAddImages(urls)
-    e.target.value = ''
   }
 
   return (
     <AccordionCard title="Images" icon={<ImageIcon className="size-4" />}>
-      <div className="flex flex-wrap items-center gap-4">
-        <label className="size-30 rounded-card border border-dashed border-secondary-soft bg-brand-white flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-brand-primary transition-colors">
-          <PlusCircle className="size-4 text-grey-400" />
-          <span className="text-large text-grey-300">Add Image</span>
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleFileChange}
-            className="hidden"
-          />
-        </label>
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4">
+        <FileDropzone
+          accept="image/*"
+          multiple
+          onFilesSelected={handleFilesSelected}
+          icon={<PlusCircle className="size-4 text-grey-400 mb-1" />}
+          title="Add or Drop"
+          className="w-full aspect-square sm:size-30 p-2"
+        />
 
         {images.map((src, index) => {
           const isFeatured = index === featuredIndex
@@ -49,7 +45,7 @@ const ProductImagesSection = ({
             <div
               key={src}
               className={cn(
-                'relative size-30 rounded-card border bg-light-500 p-1.5 transition-colors',
+                'relative w-full aspect-square sm:size-30 rounded-card border bg-light-500 p-1.5 transition-colors',
                 isFeatured
                   ? 'border-brand-primary ring-2 ring-brand-primary/20'
                   : 'border-secondary-soft',
