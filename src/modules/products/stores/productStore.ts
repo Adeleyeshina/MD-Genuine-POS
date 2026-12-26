@@ -5,6 +5,7 @@ import type { Product } from '../types/product'
 interface ProductState {
   products: Array<Product>
   addProduct: (product: Omit<Product, 'id'>) => void
+  addProducts: (products: Array<Omit<Product, 'id'>>) => void
   updateProduct: (id: string, product: Omit<Product, 'id'>) => void
   deleteProduct: (id: string) => void
 }
@@ -22,6 +23,18 @@ export const useProductStore = create<ProductState>((set) => ({
         ...state.products,
       ],
     })),
+
+  addProducts: (products) =>
+    set((state) => {
+      const base = Date.now()
+      const created = products.map((product, index) => ({
+        ...product,
+        id: `prd-${base}-${index}`,
+      }))
+      return {
+        products: [...created, ...state.products],
+      }
+    }),
 
   updateProduct: (id, product) =>
     set((state) => ({

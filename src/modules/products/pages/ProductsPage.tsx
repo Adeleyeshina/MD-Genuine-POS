@@ -8,8 +8,10 @@ import PageHeader from '@/components/shared/PageHeader'
 import TableUtilityActions from '@/components/shared/TableUtilityActions'
 import Button from '@/components/ui/Button'
 import { useDebounce } from '@/hooks/useDebounce'
+import { useDisclosure } from '@/hooks/useDisclosure'
 import { exportToExcel, exportToPdf } from '@/lib/export'
 import { PermissionGate } from '@/modules/auth'
+import ImportProductModal from '../components/ImportProductModal'
 import ProductDetailModal from '../components/ProductDetailModal'
 import {
   getProductColumns,
@@ -30,6 +32,7 @@ const ProductsPage = () => {
   const [isExporting, setIsExporting] = useState(false)
   const [viewingProduct, setViewingProduct] = useState<Product | null>(null)
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null)
+  const importModal = useDisclosure()
 
   const categories = useMemo(
     () => Array.from(new Set(products.map((p) => p.category))).sort(),
@@ -141,9 +144,7 @@ const ProductsPage = () => {
 
             <Button
               variant="secondary"
-              onClick={() =>
-                toast('Import product CSV will connect to backend API')
-              }
+              onClick={importModal.open}
               leftIcon={<Download className="size-3.5" />}
               className="flex-1 sm:flex-initial"
             >
@@ -196,6 +197,11 @@ const ProductsPage = () => {
       <ProductDetailModal
         product={viewingProduct}
         onClose={() => setViewingProduct(null)}
+      />
+
+      <ImportProductModal
+        isOpen={importModal.isOpen}
+        onClose={importModal.close}
       />
 
       <ConfirmDialog
