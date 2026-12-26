@@ -68,7 +68,7 @@ const PageHeader = ({
       </div>
 
       {(leadingActions || actions || showCollapseHeader) && (
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {(leadingActions || showCollapseHeader) && (
             <div className="flex items-center gap-2">
               {leadingActions}
@@ -92,9 +92,7 @@ const PageHeader = ({
             </div>
           )}
           {actions && (
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              {actions}
-            </div>
+            <div className="flex flex-wrap items-center gap-2">{actions}</div>
           )}
         </div>
       )}

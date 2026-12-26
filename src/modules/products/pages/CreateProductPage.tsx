@@ -122,25 +122,25 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
           { label: isEditMode ? 'Edit Product' : 'Create Product' },
         ]}
         showCollapseHeader
+        leadingActions={
+          <RefreshButton
+            onClick={() => {
+              reset(initialValues)
+              setImages(existingProduct?.image ? [existingProduct.image] : [])
+              setFeaturedImageIndex(0)
+            }}
+            ariaLabel="Reset form"
+            title="Reset form"
+          />
+        }
         actions={
-          <>
-            <RefreshButton
-              onClick={() => {
-                reset(initialValues)
-                setImages(existingProduct?.image ? [existingProduct.image] : [])
-                setFeaturedImageIndex(0)
-              }}
-              ariaLabel="Reset form"
-              title="Reset form"
-            />
-            <Button
-              variant="secondary"
-              onClick={() => navigate('/products')}
-              leftIcon={<ArrowLeft className="size-3.5" />}
-            >
-              Back to Products
-            </Button>
-          </>
+          <Button
+            variant="secondary"
+            onClick={() => navigate('/products')}
+            leftIcon={<ArrowLeft className="size-3.5" />}
+          >
+            Back to Products
+          </Button>
         }
       />
 
