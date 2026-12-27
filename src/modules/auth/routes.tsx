@@ -1,4 +1,6 @@
 import { Route } from 'react-router-dom'
+import ProtectedRoute from './components/ProtectedRoute'
+import ChangePasswordPage from './pages/ChangePasswordPage'
 import ComingSoonPage from './pages/ComingSoonPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import LoginPage from './pages/LoginPage'
@@ -15,4 +17,10 @@ export const authRoutes = (
     <Route path="/coming-soon" element={<ComingSoonPage />} />
     <Route path="/unauthorized" element={<UnauthorizedPage />} />
   </>
+)
+
+export const protectedAuthRoutes = (
+  <Route element={<ProtectedRoute />}>
+    <Route path="/change-password" element={<ChangePasswordPage />} />
+  </Route>
 )

@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '@/components/layout/AppLayout'
-import { authRoutes, NotFoundPage } from '@/modules/auth'
+import { authRoutes, NotFoundPage, protectedAuthRoutes } from '@/modules/auth'
 import { dashboardRoutes } from '@/modules/dashboard'
 import { inventoryRoutes } from '@/modules/inventory'
 import { productRoutes } from '@/modules/products'
@@ -17,6 +17,7 @@ const AppRoutes = () => {
         {productRoutes}
         {inventoryRoutes}
         {staffRoutes}
+        {protectedAuthRoutes}
         {placeholderRoutes}
       </Route>
 

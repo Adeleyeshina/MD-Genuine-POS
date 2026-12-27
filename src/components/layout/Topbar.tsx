@@ -2,6 +2,8 @@ import {
   Bell,
   ChevronDown,
   Command,
+  KeyRound,
+  LogOut,
   Mail,
   Maximize,
   Menu,
@@ -14,6 +16,8 @@ import {
 import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '@/components/ui/Button'
+import { useClickOutside } from '@/hooks/useClickOutside'
+import { useDisclosure } from '@/hooks/useDisclosure'
 import { useKeyboardShortcut } from '@/hooks/useKeyboardShortcut'
 import {
   ALL_PERMISSIONS,
@@ -57,8 +61,14 @@ const isPreviewMode = import.meta.env.VITE_PREVIEW_MODE === 'true'
 const Topbar = () => {
   const navigate = useNavigate()
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const userMenuRef = useRef<HTMLDivElement>(null)
+  const userMenu = useDisclosure()
+
+  useClickOutside(userMenuRef, userMenu.close, userMenu.isOpen)
+
   const user = useAuthStore((s) => s.user)
   const setAuth = useAuthStore((s) => s.setAuth)
+  const logout = useAuthStore((s) => s.logout)
   const isHeaderCollapsed = useUiStore((s) => s.isHeaderCollapsed)
   const setMobileSidebarOpen = useUiStore((s) => s.setMobileSidebarOpen)
 
@@ -232,13 +242,60 @@ const Topbar = () => {
           </button>
         </PermissionGate>
 
-        {/* User Avatar */}
+        {/* User Avatar & Menu */}
         {user && (
-          <div
-            title={`${user.name} (${ROLE_LABELS[user.role]})`}
-            className="size-9 rounded-control bg-brand-secondary text-brand-white flex items-center justify-center font-bold text-large shrink-0 cursor-pointer"
-          >
-            {user.name.charAt(0).toUpperCase()}
+          <div ref={userMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={userMenu.toggle}
+              aria-expanded={userMenu.isOpen}
+              aria-label="User menu"
+              title={`${user.name} (${ROLE_LABELS[user.role]})`}
+              className="size-9 rounded-control bg-brand-secondary text-brand-white flex items-center justify-center font-bold text-large shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+            >
+              {user.name.charAt(0).toUpperCase()}
+            </button>
+
+            {userMenu.isOpen && (
+              <div className="absolute right-0 mt-2 w-56 rounded-card border border-secondary-soft bg-brand-white shadow-lg py-2 z-30">
+                <div className="px-3.5 py-2 border-b border-secondary-soft">
+                  <p className="text-medium font-semibold text-grey-900 truncate">
+                    {user.name}
+                  </p>
+                  <p className="text-xsmall text-grey-500 truncate">
+                    {user.email}
+                  </p>
+                  <span className="inline-block mt-1 rounded-sm bg-primary-100 px-1.5 py-0.5 text-xsmall font-semibold text-brand-primary">
+                    {ROLE_LABELS[user.role]}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    userMenu.close()
+                    navigate('/change-password')
+                  }}
+                  className="w-full px-3.5 py-2 text-left text-medium text-grey-700 hover:bg-light-400 hover:text-brand-primary flex items-center gap-2.5 cursor-pointer transition-colors"
+                >
+                  <KeyRound className="size-4" />
+                  <span>Change Password</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    userMenu.close()
+                    logout()
+                    navigate('/login')
+                  }}
+                  className="w-full px-3.5 py-2 text-left text-medium text-danger hover:bg-danger/5 flex items-center gap-2.5 cursor-pointer transition-colors"
+                >
+                  <LogOut className="size-4" />
+                  <span>Logout</span>
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
