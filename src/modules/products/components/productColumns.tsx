@@ -1,14 +1,15 @@
-import { Edit, Eye, Package, Trash2 } from 'lucide-react'
+import { Archive, Edit, Eye, Package } from 'lucide-react'
 import type { TableColumn } from '@/components/shared/DataTable'
 import Image from '@/components/ui/Image'
 import type { ExportColumn } from '@/lib/export'
+import { formatCurrency } from '@/lib/formatters'
 import { PermissionGate } from '@/modules/auth'
 import type { Product } from '../types/product'
 
 interface ProductColumnsActions {
   onView: (product: Product) => void
   onEdit: (product: Product) => void
-  onDelete: (product: Product) => void
+  onArchive: (product: Product) => void
 }
 
 export const PRODUCT_EXPORT_COLUMNS: Array<ExportColumn<Product>> = [
@@ -16,7 +17,7 @@ export const PRODUCT_EXPORT_COLUMNS: Array<ExportColumn<Product>> = [
   { header: 'Product Name', value: (p) => p.name },
   { header: 'Category', value: (p) => p.category },
   { header: 'Brand', value: (p) => p.brand },
-  { header: 'Price', value: (p) => `$${p.price}` },
+  { header: 'Price', value: (p) => formatCurrency(p.price) },
   { header: 'Unit', value: (p) => p.unit },
   { header: 'Qty', value: (p) => p.qty },
   { header: 'Created By', value: (p) => p.createdBy },
@@ -25,7 +26,7 @@ export const PRODUCT_EXPORT_COLUMNS: Array<ExportColumn<Product>> = [
 export function getProductColumns({
   onView,
   onEdit,
-  onDelete,
+  onArchive,
 }: ProductColumnsActions): Array<TableColumn<Product>> {
   return [
     {
@@ -77,7 +78,7 @@ export function getProductColumns({
       header: 'Price',
       render: (item) => (
         <span className="text-grey-700 font-medium whitespace-nowrap">
-          ${item.price}
+          {formatCurrency(item.price)}
         </span>
       ),
     },
@@ -147,12 +148,12 @@ export function getProductColumns({
           <PermissionGate permission="products:delete">
             <button
               type="button"
-              onClick={() => onDelete(item)}
-              aria-label={`Delete ${item.name}`}
-              title="Delete product"
+              onClick={() => onArchive(item)}
+              aria-label={`Archive ${item.name}`}
+              title="Archive product"
               className="size-8 rounded-control border border-secondary-soft bg-brand-white text-grey-700 hover:border-danger hover:text-danger flex items-center justify-center cursor-pointer transition-colors"
             >
-              <Trash2 className="size-3.5" />
+              <Archive className="size-3.5" />
             </button>
           </PermissionGate>
         </div>

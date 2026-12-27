@@ -23,7 +23,7 @@ import type { Product } from '../types/product'
 const ProductsPage = () => {
   const navigate = useNavigate()
   const products = useProductStore((s) => s.products)
-  const deleteProduct = useProductStore((s) => s.deleteProduct)
+  const archiveProduct = useProductStore((s) => s.archiveProduct)
 
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 300)
@@ -31,22 +31,27 @@ const ProductsPage = () => {
   const [brandFilter, setBrandFilter] = useState('all')
   const [isExporting, setIsExporting] = useState(false)
   const [viewingProduct, setViewingProduct] = useState<Product | null>(null)
-  const [deletingProduct, setDeletingProduct] = useState<Product | null>(null)
+  const [archivingProduct, setArchivingProduct] = useState<Product | null>(null)
   const importModal = useDisclosure()
 
-  const categories = useMemo(
-    () => Array.from(new Set(products.map((p) => p.category))).sort(),
+  const activeProducts = useMemo(
+    () => products.filter((p) => !p.isArchived),
     [products],
   )
 
+  const categories = useMemo(
+    () => Array.from(new Set(activeProducts.map((p) => p.category))).sort(),
+    [activeProducts],
+  )
+
   const brands = useMemo(
-    () => Array.from(new Set(products.map((p) => p.brand))).sort(),
-    [products],
+    () => Array.from(new Set(activeProducts.map((p) => p.brand))).sort(),
+    [activeProducts],
   )
 
   const filteredProducts = useMemo(() => {
     const query = debouncedSearch.trim().toLowerCase()
-    return products.filter((item) => {
+    return activeProducts.filter((item) => {
       if (categoryFilter !== 'all' && item.category !== categoryFilter) {
         return false
       }
@@ -59,7 +64,7 @@ const ProductsPage = () => {
         item.brand.toLowerCase().includes(query)
       )
     })
-  }, [products, debouncedSearch, categoryFilter, brandFilter])
+  }, [activeProducts, debouncedSearch, categoryFilter, brandFilter])
 
   const handleResetFilters = () => {
     setSearch('')
@@ -98,11 +103,11 @@ const ProductsPage = () => {
     }
   }
 
-  const handleConfirmDelete = () => {
-    if (!deletingProduct) return
-    deleteProduct(deletingProduct.id)
-    toast.success(`Deleted "${deletingProduct.name}"`)
-    setDeletingProduct(null)
+  const handleConfirmArchive = () => {
+    if (!archivingProduct) return
+    archiveProduct(archivingProduct.id)
+    toast.success(`Archived "${archivingProduct.name}"`)
+    setArchivingProduct(null)
   }
 
   const columns = useMemo(
@@ -110,7 +115,7 @@ const ProductsPage = () => {
       getProductColumns({
         onView: setViewingProduct,
         onEdit: (product) => navigate(`/products/${product.id}/edit`),
-        onDelete: setDeletingProduct,
+        onArchive: setArchivingProduct,
       }),
     [navigate],
   )
@@ -205,12 +210,12 @@ const ProductsPage = () => {
       />
 
       <ConfirmDialog
-        isOpen={Boolean(deletingProduct)}
-        onClose={() => setDeletingProduct(null)}
-        onConfirm={handleConfirmDelete}
-        title="Delete Product"
-        description={`Are you sure you want to delete "${deletingProduct?.name ?? ''}"? This action cannot be undone.`}
-        confirmLabel="Yes, Delete"
+        isOpen={Boolean(archivingProduct)}
+        onClose={() => setArchivingProduct(null)}
+        onConfirm={handleConfirmArchive}
+        title="Archive Product"
+        description={`Are you sure you want to archive "${archivingProduct?.name ?? ''}"? Archived products are hidden from active sales and stock lists.`}
+        confirmLabel="Yes, Archive"
       />
     </div>
   )

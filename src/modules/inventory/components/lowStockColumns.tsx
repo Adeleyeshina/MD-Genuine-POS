@@ -1,4 +1,4 @@
-import { Edit, Package, Trash2 } from 'lucide-react'
+import { Archive, Edit, Package } from 'lucide-react'
 import type { TableColumn } from '@/components/shared/DataTable'
 import Image from '@/components/ui/Image'
 import type { ExportColumn } from '@/lib/export'
@@ -7,7 +7,7 @@ import type { Product } from '@/modules/products'
 
 interface LowStockColumnsActions {
   onEdit: (product: Product) => void
-  onDelete: (product: Product) => void
+  onArchive: (product: Product) => void
 }
 
 export const LOW_STOCK_EXPORT_COLUMNS: Array<ExportColumn<Product>> = [
@@ -22,7 +22,7 @@ export const LOW_STOCK_EXPORT_COLUMNS: Array<ExportColumn<Product>> = [
 
 export function getLowStockColumns({
   onEdit,
-  onDelete,
+  onArchive,
 }: LowStockColumnsActions): Array<TableColumn<Product>> {
   return [
     {
@@ -118,12 +118,12 @@ export function getLowStockColumns({
           <PermissionGate permission="products:delete">
             <button
               type="button"
-              onClick={() => onDelete(item)}
-              aria-label={`Delete ${item.name}`}
-              title="Delete product"
+              onClick={() => onArchive(item)}
+              aria-label={`Archive ${item.name}`}
+              title="Archive product"
               className="size-8 rounded-control border border-secondary-soft bg-brand-white text-grey-700 hover:border-danger hover:text-danger flex items-center justify-center cursor-pointer transition-colors"
             >
-              <Trash2 className="size-3.5" />
+              <Archive className="size-3.5" />
             </button>
           </PermissionGate>
         </div>

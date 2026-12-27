@@ -7,7 +7,7 @@ interface ProductState {
   addProduct: (product: Omit<Product, 'id'>) => void
   addProducts: (products: Array<Omit<Product, 'id'>>) => void
   updateProduct: (id: string, product: Omit<Product, 'id'>) => void
-  deleteProduct: (id: string) => void
+  archiveProduct: (id: string) => void
 }
 
 export const useProductStore = create<ProductState>((set) => ({
@@ -43,8 +43,10 @@ export const useProductStore = create<ProductState>((set) => ({
       ),
     })),
 
-  deleteProduct: (id) =>
+  archiveProduct: (id) =>
     set((state) => ({
-      products: state.products.filter((item) => item.id !== id),
+      products: state.products.map((item) =>
+        item.id === id ? { ...item, isArchived: true } : item,
+      ),
     })),
 }))

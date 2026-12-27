@@ -22,7 +22,7 @@ type StockTab = 'low' | 'out'
 const LowStocksPage = () => {
   const navigate = useNavigate()
   const products = useProductStore((s) => s.products)
-  const deleteProduct = useProductStore((s) => s.deleteProduct)
+  const archiveProduct = useProductStore((s) => s.archiveProduct)
 
   const [activeTab, setActiveTab] = useState<StockTab>('low')
   const [notifyEnabled, setNotifyEnabled] = useState(true)
@@ -32,15 +32,16 @@ const LowStocksPage = () => {
   const [storeFilter, setStoreFilter] = useState('all')
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [isExporting, setIsExporting] = useState(false)
-  const [deletingProduct, setDeletingProduct] = useState<Product | null>(null)
+  const [archivingProduct, setArchivingProduct] = useState<Product | null>(null)
 
   const stockItems = useMemo(
     () =>
-      products.filter((item) =>
-        activeTab === 'low'
+      products.filter((item) => {
+        if (item.isArchived) return false
+        return activeTab === 'low'
           ? item.qty > 0 && item.qty <= item.qtyAlert
-          : item.qty === 0,
-      ),
+          : item.qty === 0
+      }),
     [products, activeTab],
   )
 
@@ -124,18 +125,18 @@ const LowStocksPage = () => {
     }
   }
 
-  const handleConfirmDelete = () => {
-    if (!deletingProduct) return
-    deleteProduct(deletingProduct.id)
-    toast.success(`Deleted "${deletingProduct.name}"`)
-    setDeletingProduct(null)
+  const handleConfirmArchive = () => {
+    if (!archivingProduct) return
+    archiveProduct(archivingProduct.id)
+    toast.success(`Archived "${archivingProduct.name}"`)
+    setArchivingProduct(null)
   }
 
   const columns = useMemo(
     () =>
       getLowStockColumns({
         onEdit: (product) => navigate(`/products/${product.id}/edit`),
-        onDelete: setDeletingProduct,
+        onArchive: setArchivingProduct,
       }),
     [navigate],
   )
@@ -294,12 +295,12 @@ const LowStocksPage = () => {
       />
 
       <ConfirmDialog
-        isOpen={Boolean(deletingProduct)}
-        onClose={() => setDeletingProduct(null)}
-        onConfirm={handleConfirmDelete}
-        title="Delete Product"
-        description={`Are you sure you want to delete "${deletingProduct?.name ?? ''}"? This action cannot be undone.`}
-        confirmLabel="Yes, Delete"
+        isOpen={Boolean(archivingProduct)}
+        onClose={() => setArchivingProduct(null)}
+        onConfirm={handleConfirmArchive}
+        title="Archive Product"
+        description={`Are you sure you want to archive "${archivingProduct?.name ?? ''}"? Archived products are hidden from active sales and stock lists.`}
+        confirmLabel="Yes, Archive"
       />
     </div>
   )

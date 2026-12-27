@@ -3,6 +3,7 @@ import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
 import Modal from '@/components/ui/Modal'
+import { formatCurrency } from '@/lib/formatters'
 import type { Product } from '../types/product'
 
 interface ProductDetailModalProps {
@@ -53,7 +54,9 @@ const ProductDetailModal = ({ product, onClose }: ProductDetailModalProps) => {
           </div>
           <div>
             <p className="text-small text-grey-500">Price</p>
-            <p className="font-bold text-brand-primary">${product.price}</p>
+            <p className="font-bold text-brand-primary">
+              {formatCurrency(product.price)}
+            </p>
           </div>
           <div>
             <p className="text-small text-grey-500">Stock Quantity</p>

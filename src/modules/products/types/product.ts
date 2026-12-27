@@ -17,6 +17,7 @@ export interface Product {
   createdBy: string
   image?: string
   description?: string
+  isArchived?: boolean
 }
 
 export interface CreateProductFormValues {
