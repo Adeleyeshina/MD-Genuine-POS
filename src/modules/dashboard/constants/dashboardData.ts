@@ -29,7 +29,7 @@ export const SUMMARY_KPIS: Array<SummaryKpi> = [
   {
     id: 'total-sales',
     label: 'Total Sales',
-    amount: '$48,988,078',
+    amount: '₦48,988,078',
     change: '+22%',
     trend: 'up',
     bgClass: 'bg-brand-primary',
@@ -39,7 +39,7 @@ export const SUMMARY_KPIS: Array<SummaryKpi> = [
   {
     id: 'total-sales-return',
     label: 'Total Sales Return',
-    amount: '$16,478,145',
+    amount: '₦16,478,145',
     change: '-22%',
     trend: 'down',
     bgClass: 'bg-brand-secondary',
@@ -49,7 +49,7 @@ export const SUMMARY_KPIS: Array<SummaryKpi> = [
   {
     id: 'total-purchase',
     label: 'Total Purchase',
-    amount: '$24,145,789',
+    amount: '₦24,145,789',
     change: '+22%',
     trend: 'up',
     bgClass: 'bg-teal',
@@ -59,7 +59,7 @@ export const SUMMARY_KPIS: Array<SummaryKpi> = [
   {
     id: 'total-purchase-return',
     label: 'Total Purchase Return',
-    amount: '$18,458,747',
+    amount: '₦18,458,747',
     change: '+22%',
     trend: 'up',
     bgClass: 'bg-info',
@@ -72,7 +72,7 @@ export const FINANCIAL_KPIS: Array<FinancialKpi> = [
   {
     id: 'profit',
     label: 'Profit',
-    amount: '$8,458,798',
+    amount: '₦8,458,798',
     change: '+35%',
     trend: 'up',
     to: '/reports/profit-loss',
@@ -83,7 +83,7 @@ export const FINANCIAL_KPIS: Array<FinancialKpi> = [
   {
     id: 'invoice-due',
     label: 'Invoice Due',
-    amount: '$48,988,78',
+    amount: '₦48,988,78',
     change: '-19%',
     trend: 'down',
     to: '/sales/invoices',
@@ -94,7 +94,7 @@ export const FINANCIAL_KPIS: Array<FinancialKpi> = [
   {
     id: 'total-expenses',
     label: 'Total Expenses',
-    amount: '$8,980,097',
+    amount: '₦8,980,097',
     change: '+41%',
     trend: 'up',
     to: '/finance/expenses',
@@ -105,7 +105,7 @@ export const FINANCIAL_KPIS: Array<FinancialKpi> = [
   {
     id: 'payment-returns',
     label: 'Total Payment Returns',
-    amount: '$78,458,798',
+    amount: '₦78,458,798',
     change: '-20%',
     trend: 'down',
     to: '/sales/returns',

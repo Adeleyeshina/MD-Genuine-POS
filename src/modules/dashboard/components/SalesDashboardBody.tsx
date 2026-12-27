@@ -11,6 +11,7 @@ import {
   YAxis,
 } from 'recharts'
 import Badge from '@/components/ui/Badge'
+import { formatCurrency } from '@/lib/formatters'
 import {
   BEST_SELLERS,
   COUNTRY_SALES_DATA,
@@ -63,7 +64,9 @@ const SalesDashboardBody = () => {
                     <p className="text-large font-semibold text-grey-900 truncate">
                       {item.name}
                     </p>
-                    <p className="text-small text-grey-600">${item.price}</p>
+                    <p className="text-small text-grey-600">
+                      {formatCurrency(item.price)}
+                    </p>
                   </div>
                 </div>
 
@@ -147,7 +150,7 @@ const SalesDashboardBody = () => {
                       </Badge>
                     </td>
                     <td className="px-3 py-3 text-medium font-semibold text-grey-900 text-right whitespace-nowrap">
-                      ${tx.amount.toFixed(2)}
+                      {formatCurrency(tx.amount, { decimals: 2 })}
                     </td>
                   </tr>
                 ))}
@@ -209,7 +212,7 @@ const SalesDashboardBody = () => {
                   tickFormatter={(v: number) => `${Math.round(v / 1000)}k`}
                 />
                 <Tooltip
-                  formatter={(value) => `$${Number(value).toLocaleString()}`}
+                  formatter={(value) => formatCurrency(Number(value))}
                 />
                 <Area
                   type="monotone"

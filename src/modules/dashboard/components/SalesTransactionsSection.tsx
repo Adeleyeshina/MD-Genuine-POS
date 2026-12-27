@@ -17,6 +17,7 @@ import {
   YAxis,
 } from 'recharts'
 import Badge from '@/components/ui/Badge'
+import { formatCurrency } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 import {
   RECENT_TRANSACTIONS,
@@ -83,7 +84,7 @@ const SalesTransactionsSection = () => {
         <div className="flex flex-wrap items-center gap-3 my-4">
           <div className="rounded-control border border-secondary-soft px-3 py-2">
             <div className="flex items-center gap-2">
-              <span className="heading-5 text-teal">$48,988,078</span>
+              <span className="heading-5 text-teal">₦48,988,078</span>
               <span className="inline-flex items-center gap-0.5 rounded-control bg-success px-1.5 py-0.5 text-xsmall font-semibold text-brand-white">
                 <ArrowUpRight className="size-3" />
                 25%
@@ -94,7 +95,7 @@ const SalesTransactionsSection = () => {
 
           <div className="rounded-control border border-secondary-soft px-3 py-2">
             <div className="flex items-center gap-2">
-              <span className="heading-5 text-orange">$12,189</span>
+              <span className="heading-5 text-orange">₦12,189</span>
               <span className="inline-flex items-center gap-0.5 rounded-control bg-danger px-1.5 py-0.5 text-xsmall font-semibold text-brand-white">
                 <ArrowDownRight className="size-3" />
                 30%
@@ -126,9 +127,7 @@ const SalesTransactionsSection = () => {
               />
               <ReferenceLine y={0} stroke="#e5e7eb" />
               <Tooltip
-                formatter={(value) =>
-                  `$${Math.abs(Number(value)).toLocaleString()}`
-                }
+                formatter={(value) => formatCurrency(Math.abs(Number(value)))}
               />
               <Bar
                 dataKey="revenue"
@@ -229,7 +228,7 @@ const SalesTransactionsSection = () => {
                     </Badge>
                   </td>
                   <td className="px-3 py-3 text-medium font-semibold text-grey-900 text-right whitespace-nowrap">
-                    ${tx.total.toLocaleString()}
+                    {formatCurrency(tx.total)}
                   </td>
                 </tr>
               ))}

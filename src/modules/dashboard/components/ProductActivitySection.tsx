@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Badge from '@/components/ui/Badge'
 import Image from '@/components/ui/Image'
+import { formatCurrency } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 import { useProductStore } from '@/modules/products'
 import { RECENT_SALES, TOP_SELLING_PRODUCTS } from '../constants/dashboardData'
@@ -74,7 +75,7 @@ const ProductActivitySection = () => {
                     {item.name}
                   </p>
                   <p className="text-small text-grey-600">
-                    ${item.price} &bull; {item.salesCount}+ Sales
+                    {formatCurrency(item.price)} &bull; {item.salesCount}+ Sales
                   </p>
                 </div>
               </div>
@@ -190,7 +191,7 @@ const ProductActivitySection = () => {
                     {sale.name}
                   </p>
                   <p className="text-small text-grey-600">
-                    {sale.category} &bull; ${sale.price}
+                    {sale.category} &bull; {formatCurrency(sale.price)}
                   </p>
                 </div>
               </div>

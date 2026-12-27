@@ -69,7 +69,7 @@ const SalesDashboardHeader = () => {
             <p className="text-large font-medium text-brand-primary">
               Weekly Earning
             </p>
-            <p className="heading-3 text-grey-900 mt-1">$95000.45</p>
+            <p className="heading-3 text-grey-900 mt-1">₦95,000.45</p>
             <p className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-small sm:text-medium text-grey-600 mt-2">
               <span className="inline-flex items-center gap-0.5 font-semibold text-success whitespace-nowrap shrink-0">
                 <ArrowUpRight className="size-3.5" />

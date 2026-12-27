@@ -2,6 +2,7 @@ import { Grid3X3, Shapes, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { formatCurrency } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 import {
   HEATMAP_DAYS,
@@ -61,7 +62,7 @@ const BottomAnalyticsSection = () => {
               </div>
 
               <span className="text-large font-semibold text-grey-900 shrink-0">
-                ${customer.total.toLocaleString()}
+                {formatCurrency(customer.total)}
               </span>
             </div>
           ))}

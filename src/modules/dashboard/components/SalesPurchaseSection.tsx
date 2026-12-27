@@ -19,6 +19,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { formatCurrency } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 import { SALES_PURCHASE_BY_PERIOD } from '../constants/dashboardData'
 import type { SalesPeriod } from '../types/dashboard'
@@ -103,7 +104,7 @@ const SalesPurchaseSection = () => {
                 tickFormatter={(v: number) => `${Math.round(v / 1000)}K`}
               />
               <Tooltip
-                formatter={(value) => `$${Number(value).toLocaleString()}`}
+                formatter={(value) => formatCurrency(Number(value))}
               />
               <Bar
                 dataKey="sales"
