@@ -209,6 +209,12 @@ export const NAV_GROUPS: Array<NavGroup> = [
         ],
       },
       {
+        label: 'Audit Log',
+        path: '/audit-logs',
+        icon: FileText,
+        roles: ['admin'],
+      },
+      {
         label: 'Settings',
         path: '/settings',
         icon: Settings,
