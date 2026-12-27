@@ -1,10 +1,12 @@
 import { UploadCloud } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react'
+import toast from 'react-hot-toast'
 import { cn } from '@/lib/utils'
 
 interface FileDropzoneProps {
   accept?: string
   multiple?: boolean
+  maxSizeMB?: number
   onFilesSelected: (files: Array<File>) => void
   title?: string
   subtitle?: string
@@ -12,9 +14,28 @@ interface FileDropzoneProps {
   className?: string
 }
 
+const matchesAccept = (file: File, accept?: string): boolean => {
+  if (!accept) return true
+  const rules = accept
+    .split(',')
+    .map((rule) => rule.trim().toLowerCase())
+    .filter(Boolean)
+  if (rules.length === 0) return true
+
+  const fileName = file.name.toLowerCase()
+  const mimeType = file.type.toLowerCase()
+
+  return rules.some((rule) => {
+    if (rule.startsWith('.')) return fileName.endsWith(rule)
+    if (rule.endsWith('/*')) return mimeType.startsWith(rule.slice(0, -1))
+    return mimeType === rule
+  })
+}
+
 const FileDropzone = ({
   accept,
   multiple = false,
+  maxSizeMB,
   onFilesSelected,
   title = 'Drag & drop file here, or click to browse',
   subtitle,
@@ -26,8 +47,23 @@ const FileDropzone = ({
 
   const handleFiles = (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return
-    const files = Array.from(fileList)
-    onFilesSelected(multiple ? files : [files[0]])
+    const rawFiles = Array.from(fileList)
+    const maxBytes = maxSizeMB ? maxSizeMB * 1024 * 1024 : null
+
+    const validFiles = rawFiles.filter((file) => {
+      if (!matchesAccept(file, accept)) {
+        toast.error(`"${file.name}" is not a supported file type`)
+        return false
+      }
+      if (maxBytes && file.size > maxBytes) {
+        toast.error(`"${file.name}" exceeds the ${maxSizeMB}MB limit`)
+        return false
+      }
+      return true
+    })
+
+    if (validFiles.length === 0) return
+    onFilesSelected(multiple ? validFiles : [validFiles[0]])
   }
 
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {

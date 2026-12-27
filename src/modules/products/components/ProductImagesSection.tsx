@@ -1,4 +1,4 @@
-import { Image as ImageIcon, PlusCircle, Star, X } from 'lucide-react'
+import { Image as ImageIcon, Star, X } from 'lucide-react'
 import AccordionCard from '@/components/shared/AccordionCard'
 import FileDropzone from '@/components/shared/FileDropzone'
 import Image from '@/components/ui/Image'
@@ -30,11 +30,12 @@ const ProductImagesSection = ({
     <AccordionCard title="Images" icon={<ImageIcon className="size-4" />}>
       <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4">
         <FileDropzone
-          accept="image/*"
+          accept="image/png,image/jpeg,image/webp"
           multiple
+          maxSizeMB={5}
           onFilesSelected={handleFilesSelected}
-          icon={<PlusCircle className="size-4 text-grey-400 mb-1" />}
           title="Add or Drop"
+          subtitle="Max 5MB"
           className="w-full aspect-square sm:size-30 p-2"
         />
 
