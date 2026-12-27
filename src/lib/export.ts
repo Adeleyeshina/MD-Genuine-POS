@@ -1,3 +1,5 @@
+import { useBusinessStore } from '@/modules/settings'
+
 export interface ExportColumn<T> {
   header: string
   value: (row: T) => string | number
@@ -28,16 +30,72 @@ export async function exportToPdf<T>({
     import('jspdf-autotable'),
   ])
 
+  const { business } = useBusinessStore.getState()
   const doc = new jsPDF({ orientation: 'landscape' })
-  doc.setFontSize(14)
-  doc.text(title, 14, 16)
+  const pageWidth = doc.internal.pageSize.getWidth()
+  const pageHeight = doc.internal.pageSize.getHeight()
+  const generatedAt = new Date().toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  })
+
+  // Top brand accent strip
+  doc.setFillColor(254, 159, 67)
+  doc.rect(0, 0, pageWidth, 4, 'F')
+
+  // Left: company details
+  doc.setTextColor(9, 44, 76)
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(16)
+  doc.text(business.name, 14, 16)
+
+  doc.setTextColor(100, 107, 114)
+  doc.setFont('helvetica', 'normal')
+  doc.setFontSize(9)
+  if (business.address) {
+    doc.text(business.address, 14, 22)
+  }
+  const contactLine = [business.phone, business.email]
+    .filter(Boolean)
+    .join('  |  ')
+  if (contactLine) {
+    doc.text(contactLine, 14, 27)
+  }
+
+  // Right: report title & date
+  doc.setTextColor(33, 43, 54)
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(13)
+  doc.text(title, pageWidth - 14, 16, { align: 'right' })
+
+  doc.setTextColor(100, 107, 114)
+  doc.setFont('helvetica', 'normal')
+  doc.setFontSize(9)
+  doc.text(`Generated: ${generatedAt}`, pageWidth - 14, 22, { align: 'right' })
+
+  // Divider line
+  doc.setDrawColor(230, 234, 237)
+  doc.line(14, 32, pageWidth - 14, 32)
 
   autoTable(doc, {
-    startY: 22,
+    startY: 38,
     head: [columns.map((c) => c.header)],
     body: rows.map((row) => columns.map((c) => String(c.value(row)))),
     styles: { fontSize: 9, cellPadding: 3 },
     headStyles: { fillColor: [9, 44, 76], textColor: 255, fontStyle: 'bold' },
+    margin: { top: 38, bottom: 16, left: 14, right: 14 },
+    didDrawPage: (data) => {
+      doc.setDrawColor(230, 234, 237)
+      doc.line(14, pageHeight - 12, pageWidth - 14, pageHeight - 12)
+      doc.setTextColor(122, 128, 134)
+      doc.setFont('helvetica', 'normal')
+      doc.setFontSize(8)
+      doc.text(business.name, 14, pageHeight - 7)
+      doc.text(`Page ${data.pageNumber}`, pageWidth - 14, pageHeight - 7, {
+        align: 'right',
+      })
+    },
   })
 
   doc.save(`${filename}.pdf`)
