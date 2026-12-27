@@ -2,6 +2,7 @@ import { ChevronDown, ChevronRight, ChevronUp } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '@/components/ui/Button'
+import { cn } from '@/lib/utils'
 import { useUiStore } from '@/stores/uiStore'
 
 export interface BreadcrumbItem {
@@ -68,7 +69,12 @@ const PageHeader = ({
       </div>
 
       {(leadingActions || actions || showCollapseHeader) && (
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <div
+          className={cn(
+            'flex flex-wrap items-center gap-2',
+            actions ? 'w-full sm:w-auto' : 'ml-auto',
+          )}
+        >
           {(leadingActions || showCollapseHeader) && (
             <div className="flex items-center gap-2">
               {leadingActions}
