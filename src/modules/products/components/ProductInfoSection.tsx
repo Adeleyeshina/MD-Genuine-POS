@@ -1,4 +1,4 @@
-import { Info, PlusCircle } from 'lucide-react'
+import { Info } from 'lucide-react'
 import {
   Controller,
   type Control,
@@ -8,10 +8,12 @@ import {
 } from 'react-hook-form'
 import AccordionCard from '@/components/shared/AccordionCard'
 import Button from '@/components/ui/Button'
+import CreatableSelect from '@/components/ui/CreatableSelect'
 import Input from '@/components/ui/Input'
 import RichTextEditor from '@/components/ui/RichTextEditor'
 import Select from '@/components/ui/Select'
 import { validateSafeInput } from '@/lib/sanitize'
+import { useBusinessStore } from '@/modules/settings'
 import {
   BARCODE_SYMBOLOGY_OPTIONS,
   BRAND_OPTIONS,
@@ -47,6 +49,10 @@ const ProductInfoSection = ({
   errors,
   setValue,
 }: ProductInfoSectionProps) => {
+  const inlineCatalogCreate = useBusinessStore(
+    (s) => s.features.inlineCatalogCreate,
+  )
+
   return (
     <AccordionCard
       title="Product Information"
@@ -61,12 +67,22 @@ const ProductInfoSection = ({
             error={errors.store?.message}
             {...register('store', { required: 'Store is required' })}
           />
-          <Select
-            label="Warehouse"
-            required
-            options={WAREHOUSE_OPTIONS}
-            error={errors.warehouse?.message}
-            {...register('warehouse', { required: 'Warehouse is required' })}
+          <Controller
+            name="warehouse"
+            control={control}
+            rules={{ required: 'Warehouse is required' }}
+            render={({ field }) => (
+              <CreatableSelect
+                label="Warehouse"
+                required
+                options={WAREHOUSE_OPTIONS}
+                value={field.value}
+                onChange={field.onChange}
+                allowCreate={false}
+                placeholder="Select warehouse"
+                error={errors.warehouse?.message}
+              />
+            )}
           />
         </div>
 
@@ -129,47 +145,76 @@ const ProductInfoSection = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Select
-            label="Category"
-            required
-            options={CATEGORY_OPTIONS}
-            error={errors.category?.message}
-            labelAction={
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 text-small font-medium text-brand-primary hover:underline cursor-pointer"
-              >
-                <PlusCircle className="size-3.5" />
-                Add New
-              </button>
-            }
-            {...register('category', { required: 'Category is required' })}
+          <Controller
+            name="category"
+            control={control}
+            rules={{ required: 'Category is required' }}
+            render={({ field }) => (
+              <CreatableSelect
+                label="Category"
+                required
+                options={CATEGORY_OPTIONS}
+                value={field.value}
+                onChange={field.onChange}
+                allowCreate={inlineCatalogCreate}
+                placeholder="Select or type category"
+                error={errors.category?.message}
+              />
+            )}
           />
-          <Select
-            label="Sub Category"
-            required
-            options={SUB_CATEGORY_OPTIONS}
-            error={errors.subCategory?.message}
-            {...register('subCategory', {
-              required: 'Sub category is required',
-            })}
+          <Controller
+            name="subCategory"
+            control={control}
+            rules={{ required: 'Sub category is required' }}
+            render={({ field }) => (
+              <CreatableSelect
+                label="Sub Category"
+                required
+                options={SUB_CATEGORY_OPTIONS}
+                value={field.value}
+                onChange={field.onChange}
+                allowCreate={inlineCatalogCreate}
+                placeholder="Select or type sub category"
+                error={errors.subCategory?.message}
+              />
+            )}
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Select
-            label="Brand"
-            required
-            options={BRAND_OPTIONS}
-            error={errors.brand?.message}
-            {...register('brand', { required: 'Brand is required' })}
+          <Controller
+            name="brand"
+            control={control}
+            rules={{ required: 'Brand is required' }}
+            render={({ field }) => (
+              <CreatableSelect
+                label="Brand"
+                required
+                options={BRAND_OPTIONS}
+                value={field.value}
+                onChange={field.onChange}
+                allowCreate={inlineCatalogCreate}
+                placeholder="Select or type brand"
+                error={errors.brand?.message}
+              />
+            )}
           />
-          <Select
-            label="Unit"
-            required
-            options={UNIT_OPTIONS}
-            error={errors.unit?.message}
-            {...register('unit', { required: 'Unit is required' })}
+          <Controller
+            name="unit"
+            control={control}
+            rules={{ required: 'Unit is required' }}
+            render={({ field }) => (
+              <CreatableSelect
+                label="Unit"
+                required
+                options={UNIT_OPTIONS}
+                value={field.value}
+                onChange={field.onChange}
+                allowCreate={inlineCatalogCreate}
+                placeholder="Select or type unit"
+                error={errors.unit?.message}
+              />
+            )}
           />
         </div>
 
