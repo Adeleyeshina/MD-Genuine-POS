@@ -9,6 +9,8 @@ import RefreshButton from '@/components/shared/RefreshButton'
 import Button from '@/components/ui/Button'
 import { sanitizeInput } from '@/lib/sanitize'
 import { useAuthStore } from '@/modules/auth'
+import { useBusinessStore } from '@/modules/settings'
+import BranchAvailabilitySection from '../components/BranchAvailabilitySection'
 import CustomFieldsSection from '../components/CustomFieldsSection'
 import PricingStocksSection from '../components/PricingStocksSection'
 import ProductImagesSection from '../components/ProductImagesSection'
@@ -46,6 +48,7 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
   const user = useAuthStore((s) => s.user)
   const addProduct = useProductStore((s) => s.addProduct)
   const updateProduct = useProductStore((s) => s.updateProduct)
+  const branches = useBusinessStore((s) => s.branches)
 
   const initialValues = existingProduct
     ? mapProductToFormValues(existingProduct)
@@ -55,6 +58,12 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
     existingProduct?.image ? [existingProduct.image] : [],
   )
   const [featuredImageIndex, setFeaturedImageIndex] = useState(0)
+  const [availableInAllBranches, setAvailableInAllBranches] = useState(
+    existingProduct?.availableInAllBranches ?? true,
+  )
+  const [selectedBranchIds, setSelectedBranchIds] = useState<Array<string>>(
+    () => existingProduct?.branchIds ?? [],
+  )
 
   const {
     register,
@@ -69,7 +78,19 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
   })
 
   const onSubmit = (data: CreateProductFormValues) => {
+    if (!availableInAllBranches && selectedBranchIds.length === 0) {
+      toast.error('Please select at least one branch for this product')
+      return
+    }
+
     const cleanName = sanitizeInput(data.name)
+    const selectedBranchNames = branches
+      .filter((b) => selectedBranchIds.includes(b.id))
+      .map((b) => b.name)
+    const storeLabel = availableInAllBranches
+      ? 'All Branches'
+      : selectedBranchNames.join(', ') || data.store
+
     const payload = {
       sku: sanitizeInput(data.sku),
       name: cleanName,
@@ -81,11 +102,13 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
       unit: data.unit,
       qty: Number(data.quantity) || 0,
       qtyAlert: Number(data.quantityAlert) || 0,
-      store: data.store,
+      store: storeLabel,
       warehouse: data.warehouse,
       createdBy: existingProduct?.createdBy ?? user?.name ?? 'Admin',
       image: images[featuredImageIndex],
       description: data.description,
+      availableInAllBranches,
+      branchIds: availableInAllBranches ? [] : selectedBranchIds,
     }
 
     if (isEditMode && existingProduct) {
@@ -100,7 +123,17 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
     reset(DEFAULT_PRODUCT_VALUES)
     setImages([])
     setFeaturedImageIndex(0)
+    setAvailableInAllBranches(true)
+    setSelectedBranchIds([])
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleToggleBranch = (branchId: string) => {
+    setSelectedBranchIds((prev) =>
+      prev.includes(branchId)
+        ? prev.filter((id) => id !== branchId)
+        : [...prev, branchId],
+    )
   }
 
   const handleRemoveImage = (idx: number) => {
@@ -168,6 +201,13 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
           onAddImages={(urls) => setImages((prev) => [...prev, ...urls])}
           onRemoveImage={handleRemoveImage}
           onSetFeatured={setFeaturedImageIndex}
+        />
+
+        <BranchAvailabilitySection
+          availableInAllBranches={availableInAllBranches}
+          selectedBranchIds={selectedBranchIds}
+          onToggleAll={setAvailableInAllBranches}
+          onToggleBranch={handleToggleBranch}
         />
 
         <CustomFieldsSection

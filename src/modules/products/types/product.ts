@@ -18,6 +18,8 @@ export interface Product {
   image?: string
   description?: string
   isArchived?: boolean
+  availableInAllBranches?: boolean
+  branchIds?: Array<string>
 }
 
 export interface CreateProductFormValues {
