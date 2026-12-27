@@ -1,11 +1,4 @@
-export type BusinessType =
-  | 'supermarket'
-  | 'electrical'
-  | 'electronics'
-  | 'pharmacy'
-  | 'fashion'
-  | 'hardware'
-  | 'general'
+export type BusinessType = string
 
 export interface BusinessProfile {
   name: string

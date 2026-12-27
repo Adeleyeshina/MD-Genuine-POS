@@ -1,10 +1,11 @@
 import { Building2, SlidersHorizontal, Receipt } from 'lucide-react'
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import FileDropzone from '@/components/shared/FileDropzone'
 import PageHeader from '@/components/shared/PageHeader'
 import Button from '@/components/ui/Button'
+import CreatableSelect from '@/components/ui/CreatableSelect'
 import Image from '@/components/ui/Image'
 import Input from '@/components/ui/Input'
 import { sanitizeInput, validateSafeInput } from '@/lib/sanitize'
@@ -54,6 +55,7 @@ const BusinessSettingsPage = () => {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<BusinessProfile>({
@@ -157,25 +159,22 @@ const BusinessSettingsPage = () => {
                 })}
               />
 
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="business-type"
-                  className="text-medium font-medium text-grey-900"
-                >
-                  Business Type
-                </label>
-                <select
-                  id="business-type"
-                  className="h-10 rounded-control border border-secondary-soft bg-brand-white px-3 text-large text-grey-900 outline-none focus:border-brand-primary cursor-pointer"
-                  {...register('type')}
-                >
-                  {BUSINESS_TYPE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <Controller
+                name="type"
+                control={control}
+                rules={{ required: 'Business type is required' }}
+                render={({ field }) => (
+                  <CreatableSelect
+                    label="Business Type"
+                    required
+                    options={BUSINESS_TYPE_OPTIONS}
+                    value={field.value}
+                    onChange={field.onChange}
+                    allowCreate
+                    error={errors.type?.message}
+                  />
+                )}
+              />
 
               <Input
                 label="Phone Number"
