@@ -4,6 +4,7 @@ import { authRoutes, NotFoundPage, protectedAuthRoutes } from '@/modules/auth'
 import { dashboardRoutes } from '@/modules/dashboard'
 import { inventoryRoutes } from '@/modules/inventory'
 import { productRoutes } from '@/modules/products'
+import { settingsRoutes } from '@/modules/settings'
 import { staffRoutes } from '@/modules/staff'
 import { placeholderRoutes } from './placeholderRoutes'
 
@@ -17,6 +18,7 @@ const AppRoutes = () => {
         {productRoutes}
         {inventoryRoutes}
         {staffRoutes}
+        {settingsRoutes}
         {protectedAuthRoutes}
         {placeholderRoutes}
       </Route>

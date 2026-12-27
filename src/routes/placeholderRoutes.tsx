@@ -47,7 +47,6 @@ const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
   { path: '/peoples/customers', title: 'Customers', permission: 'customers:view' },
   { path: '/peoples/billers', title: 'Billers', permission: 'sales:view' },
   { path: '/peoples/suppliers', title: 'Suppliers', permission: 'suppliers:view' },
-  { path: '/peoples/stores', title: 'Stores', permission: 'stores:manage' },
   { path: '/peoples/warehouses', title: 'Warehouses', permission: 'inventory:view' },
   { path: '/finance/expenses', title: 'Expenses', permission: 'finance:view' },
   { path: '/finance/income', title: 'Income', permission: 'finance:view' },
@@ -61,7 +60,6 @@ const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
   { path: '/reports/products', title: 'Product Report', permission: 'reports:view' },
   { path: '/reports/customers', title: 'Customer Report', permission: 'reports:view' },
   { path: '/reports/suppliers', title: 'Supplier Report', permission: 'reports:view' },
-  { path: '/settings', title: 'General Settings', permission: 'settings:manage' },
 ]
 
 export const placeholderRoutes = PLACEHOLDER_PAGES.map((item) => (

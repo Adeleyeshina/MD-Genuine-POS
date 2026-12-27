@@ -26,6 +26,7 @@ import {
   STAFF_PERMISSION_PRESETS,
   useAuthStore,
 } from '@/modules/auth'
+import { useBusinessStore } from '@/modules/settings'
 import { useUiStore } from '@/stores/uiStore'
 
 type PreviewProfileKey = 'admin' | 'cashier' | 'editor' | 'manager'
@@ -62,13 +63,21 @@ const Topbar = () => {
   const navigate = useNavigate()
   const searchInputRef = useRef<HTMLInputElement>(null)
   const userMenuRef = useRef<HTMLDivElement>(null)
+  const branchMenuRef = useRef<HTMLDivElement>(null)
   const userMenu = useDisclosure()
+  const branchMenu = useDisclosure()
 
   useClickOutside(userMenuRef, userMenu.close, userMenu.isOpen)
+  useClickOutside(branchMenuRef, branchMenu.close, branchMenu.isOpen)
 
   const user = useAuthStore((s) => s.user)
   const setAuth = useAuthStore((s) => s.setAuth)
   const logout = useAuthStore((s) => s.logout)
+  const branches = useBusinessStore((s) => s.branches)
+  const activeBranchId = useBusinessStore((s) => s.activeBranchId)
+  const setActiveBranch = useBusinessStore((s) => s.setActiveBranch)
+  const activeBranch =
+    branches.find((b) => b.id === activeBranchId) ?? branches[0]
   const isHeaderCollapsed = useUiStore((s) => s.isHeaderCollapsed)
   const setMobileSidebarOpen = useUiStore((s) => s.setMobileSidebarOpen)
 
@@ -166,17 +175,56 @@ const Topbar = () => {
           </label>
         )}
 
-        {/* Store Selector */}
-        <button
-          type="button"
-          className="hidden lg:inline-flex items-center gap-2 h-9 rounded-control border border-secondary-soft bg-brand-white px-3 text-medium font-medium text-grey-900 hover:bg-light-500 cursor-pointer shrink-0"
-        >
-          <span className="size-5 rounded-full bg-brand-secondary text-brand-white flex items-center justify-center">
-            <Store className="size-3" />
-          </span>
-          <span>Freshmart</span>
-          <ChevronDown className="size-3.5 text-grey-500" />
-        </button>
+        {/* Store / Branch Switcher */}
+        <div ref={branchMenuRef} className="relative hidden lg:block">
+          <button
+            type="button"
+            onClick={branchMenu.toggle}
+            aria-expanded={branchMenu.isOpen}
+            className="inline-flex items-center gap-2 h-9 rounded-control border border-secondary-soft bg-brand-white px-3 text-medium font-medium text-grey-900 hover:bg-light-500 cursor-pointer shrink-0"
+          >
+            <span className="size-5 rounded-full bg-brand-secondary text-brand-white flex items-center justify-center">
+              <Store className="size-3" />
+            </span>
+            <span className="max-w-36 truncate">
+              {activeBranch?.name ?? 'Main Branch'}
+            </span>
+            <ChevronDown className="size-3.5 text-grey-500" />
+          </button>
+
+          {branchMenu.isOpen && (
+            <div className="absolute right-0 mt-2 w-60 rounded-card border border-secondary-soft bg-brand-white shadow-lg py-1.5 z-30">
+              <p className="px-3.5 py-1.5 text-xsmall font-semibold text-grey-500 uppercase tracking-wide">
+                Switch Branch
+              </p>
+              {branches
+                .filter((b) => b.isActive)
+                .map((branch) => {
+                  const isActive = branch.id === activeBranch?.id
+                  return (
+                    <button
+                      key={branch.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveBranch(branch.id)
+                        branchMenu.close()
+                      }}
+                      className={`w-full px-3.5 py-2 text-left text-medium flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                        isActive
+                          ? 'bg-primary-100 text-brand-primary font-semibold'
+                          : 'text-grey-700 hover:bg-light-400'
+                      }`}
+                    >
+                      <span className="truncate">{branch.name}</span>
+                      <span className="text-xsmall text-grey-500 shrink-0">
+                        {branch.code}
+                      </span>
+                    </button>
+                  )
+                })}
+            </div>
+          )}
+        </div>
 
         {/* Quick Actions */}
         <PermissionGate permission="products:create">
