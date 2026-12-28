@@ -121,7 +121,7 @@ export const NAV_GROUPS: Array<NavGroup> = [
         children: [
           { label: 'Products', path: '/products', icon: Box, permission: 'products:view' },
           { label: 'Create Product', path: '/products/create', icon: PackagePlus, permission: 'products:create' },
-          // { label: 'Category', path: '/products/categories', icon: Layers, permission: 'products:view' },
+          { label: 'Categories', path: '/products/categories', icon: Layers, permission: 'products:view' },
           // { label: 'Sub Category', path: '/products/sub-categories', icon: FolderTree, permission: 'products:view' },
           { label: 'Brands', path: '/products/brands', icon: Tag, permission: 'products:view' },
           { label: 'Units', path: '/products/units', icon: Ruler, permission: 'products:view' },

@@ -25,11 +25,7 @@ const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
   { path: '/promo/discounts', title: 'Discounts', permission: 'promo:view' },
 
   // Products & Catalog (excluding /products and /products/create which are built)
-  { path: '/products/categories', title: 'Categories', permission: 'products:view' },
   { path: '/products/sub-categories', title: 'Sub Categories', permission: 'products:view' },
-  { path: '/products/brands', title: 'Brands', permission: 'products:view' },
-  { path: '/products/units', title: 'Units', permission: 'products:view' },
-  { path: '/products/variants', title: 'Variant Attributes', permission: 'products:view' },
   { path: '/products/warranties', title: 'Warranties', permission: 'products:view' },
   { path: '/products/barcode', title: 'Print Barcode', permission: 'products:view' },
   { path: '/products/qr-code', title: 'Print QR Code', permission: 'products:view' },
