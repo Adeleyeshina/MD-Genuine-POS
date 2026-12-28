@@ -16,14 +16,11 @@ import { validateSafeInput } from '@/lib/sanitize'
 import { useBusinessStore } from '@/modules/settings'
 import {
   BARCODE_SYMBOLOGY_OPTIONS,
-  BRAND_OPTIONS,
-  CATEGORY_OPTIONS,
   SELLING_TYPE_OPTIONS,
   STORE_OPTIONS,
-  SUB_CATEGORY_OPTIONS,
-  UNIT_OPTIONS,
   WAREHOUSE_OPTIONS,
 } from '../constants/productOptions'
+import { useCatalogStore } from '../stores/catalogStore'
 import type { CreateProductFormValues } from '../types/product'
 
 interface ProductInfoSectionProps {
@@ -52,6 +49,25 @@ const ProductInfoSection = ({
   const inlineCatalogCreate = useBusinessStore(
     (s) => s.features.inlineCatalogCreate,
   )
+  const categories = useCatalogStore((s) => s.categories)
+  const brands = useCatalogStore((s) => s.brands)
+  const units = useCatalogStore((s) => s.units)
+
+  const categoryOptions = categories
+    .filter((c) => !c.isArchived && c.isActive && !c.parentName)
+    .map((c) => ({ label: c.name, value: c.name }))
+
+  const subCategoryOptions = categories
+    .filter((c) => !c.isArchived && c.isActive && Boolean(c.parentName))
+    .map((c) => ({ label: c.name, value: c.name }))
+
+  const brandOptions = brands
+    .filter((b) => !b.isArchived && b.isActive)
+    .map((b) => ({ label: b.name, value: b.name }))
+
+  const unitOptions = units
+    .filter((u) => !u.isArchived && u.isActive)
+    .map((u) => ({ label: `${u.name} (${u.shortName})`, value: u.shortName }))
 
   return (
     <AccordionCard
@@ -153,7 +169,7 @@ const ProductInfoSection = ({
               <CreatableSelect
                 label="Category"
                 required
-                options={CATEGORY_OPTIONS}
+                options={categoryOptions}
                 value={field.value}
                 onChange={field.onChange}
                 allowCreate={inlineCatalogCreate}
@@ -170,7 +186,7 @@ const ProductInfoSection = ({
               <CreatableSelect
                 label="Sub Category"
                 required
-                options={SUB_CATEGORY_OPTIONS}
+                options={subCategoryOptions}
                 value={field.value}
                 onChange={field.onChange}
                 allowCreate={inlineCatalogCreate}
@@ -190,7 +206,7 @@ const ProductInfoSection = ({
               <CreatableSelect
                 label="Brand"
                 required
-                options={BRAND_OPTIONS}
+                options={brandOptions}
                 value={field.value}
                 onChange={field.onChange}
                 allowCreate={inlineCatalogCreate}
@@ -207,7 +223,7 @@ const ProductInfoSection = ({
               <CreatableSelect
                 label="Unit"
                 required
-                options={UNIT_OPTIONS}
+                options={unitOptions}
                 value={field.value}
                 onChange={field.onChange}
                 allowCreate={inlineCatalogCreate}
