@@ -53,11 +53,41 @@ const ProductDetailModal = ({ product, onClose }: ProductDetailModalProps) => {
             <p className="font-semibold text-grey-900">{product.brand}</p>
           </div>
           <div>
-            <p className="text-small text-grey-500">Price</p>
+            <p className="text-small text-grey-500">Retail Price</p>
             <p className="font-bold text-brand-primary">
               {formatCurrency(product.price)}
             </p>
           </div>
+          {product.costPrice !== undefined && (
+            <div>
+              <p className="text-small text-grey-500">Cost Price</p>
+              <p className="font-semibold text-grey-900">
+                {formatCurrency(product.costPrice)}
+              </p>
+            </div>
+          )}
+          {product.wholesalePrice !== undefined && (
+            <div>
+              <p className="text-small text-grey-500">Wholesale Price</p>
+              <p className="font-semibold text-grey-900">
+                {formatCurrency(product.wholesalePrice)}
+              </p>
+            </div>
+          )}
+          {product.minPrice !== undefined && (
+            <div>
+              <p className="text-small text-grey-500">Minimum Price</p>
+              <p className="font-semibold text-grey-900">
+                {formatCurrency(product.minPrice)}
+              </p>
+            </div>
+          )}
+          {product.trackSerial && (
+            <div>
+              <p className="text-small text-grey-500">Serial Tracking</p>
+              <Badge variant="info">Enabled</Badge>
+            </div>
+          )}
           <div>
             <p className="text-small text-grey-500">Stock Quantity</p>
             <div className="flex items-center gap-2">

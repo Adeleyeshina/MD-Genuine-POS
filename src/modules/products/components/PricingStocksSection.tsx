@@ -8,6 +8,7 @@ import AccordionCard from '@/components/shared/AccordionCard'
 import Input from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
 import { validateSafeInput } from '@/lib/sanitize'
+import { useBusinessStore } from '@/modules/settings'
 import {
   DISCOUNT_TYPE_OPTIONS,
   TAX_TYPE_OPTIONS,
@@ -18,14 +19,22 @@ interface PricingStocksSectionProps {
   register: UseFormRegister<CreateProductFormValues>
   errors: FieldErrors<CreateProductFormValues>
   watch: UseFormWatch<CreateProductFormValues>
+  isEditMode?: boolean
 }
 
 const PricingStocksSection = ({
   register,
   errors,
   watch,
+  isEditMode = false,
 }: PricingStocksSectionProps) => {
   const productType = watch('productType')
+  const enableWholesale = useBusinessStore(
+    (s) => s.features.enableWholesale,
+  )
+  const enableSerialTracking = useBusinessStore(
+    (s) => s.features.enableSerialTracking,
+  )
 
   return (
     <AccordionCard
@@ -78,18 +87,30 @@ const PricingStocksSection = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Input
-            label="Quantity"
+            label={isEditMode ? 'Current Stock (Read-only)' : 'Opening Quantity'}
             type="number"
             min={0}
-            required
+            required={!isEditMode}
+            disabled={isEditMode}
             error={errors.quantity?.message}
             {...register('quantity', {
-              required: 'Quantity is required',
-              validate: validateSafeInput,
+              required: isEditMode ? false : 'Quantity is required',
+              validate: (val) => (val ? validateSafeInput(val) : true),
             })}
           />
           <Input
-            label="Price"
+            label="Cost Price (₦)"
+            type="number"
+            min={0}
+            step="0.01"
+            placeholder="0.00"
+            error={errors.costPrice?.message}
+            {...register('costPrice', {
+              validate: (val) => (val ? validateSafeInput(val) : true),
+            })}
+          />
+          <Input
+            label="Retail Price (₦)"
             type="number"
             min={0}
             step="0.01"
@@ -100,6 +121,46 @@ const PricingStocksSection = ({
               validate: validateSafeInput,
             })}
           />
+        </div>
+
+        {enableWholesale && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Input
+              label="Wholesale Price (₦)"
+              type="number"
+              min={0}
+              step="0.01"
+              placeholder="Optional bulk price"
+              error={errors.wholesalePrice?.message}
+              {...register('wholesalePrice', {
+                validate: (val) => (val ? validateSafeInput(val) : true),
+              })}
+            />
+            <Input
+              label="Minimum Selling Price (₦)"
+              type="number"
+              min={0}
+              step="0.01"
+              placeholder="Lowest allowed price without approval"
+              error={errors.minPrice?.message}
+              {...register('minPrice', {
+                validate: (val) => (val ? validateSafeInput(val) : true),
+              })}
+            />
+          </div>
+        )}
+
+        {enableSerialTracking && (
+          <label className="inline-flex items-center gap-2.5 text-medium font-medium text-grey-800 cursor-pointer pt-1">
+            <input
+              type="checkbox"
+              className="size-4 accent-brand-primary cursor-pointer"
+              {...register('trackSerial')}
+            />
+            Track serial / IMEI numbers for this product
+          </label>
+        )}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Select
             label="Tax Type"
             required
@@ -107,9 +168,6 @@ const PricingStocksSection = ({
             error={errors.taxType?.message}
             {...register('taxType', { required: 'Tax type is required' })}
           />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Select
             label="Discount Type"
             required

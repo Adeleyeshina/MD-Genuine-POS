@@ -15,9 +15,14 @@ import CustomFieldsSection from '../components/CustomFieldsSection'
 import PricingStocksSection from '../components/PricingStocksSection'
 import ProductImagesSection from '../components/ProductImagesSection'
 import ProductInfoSection from '../components/ProductInfoSection'
+import VariantsAndUnitsSection from '../components/VariantsAndUnitsSection'
 import { DEFAULT_PRODUCT_VALUES } from '../constants/productOptions'
 import { useProductStore } from '../stores/productStore'
-import type { CreateProductFormValues, Product } from '../types/product'
+import type {
+  CreateProductFormValues,
+  Product,
+  UnitConversion,
+} from '../types/product'
 
 const mapProductToFormValues = (
   product: Product,
@@ -35,6 +40,11 @@ const mapProductToFormValues = (
   description: product.description ?? '',
   quantity: String(product.qty),
   price: String(product.price),
+  costPrice: product.costPrice !== undefined ? String(product.costPrice) : '',
+  wholesalePrice:
+    product.wholesalePrice !== undefined ? String(product.wholesalePrice) : '',
+  minPrice: product.minPrice !== undefined ? String(product.minPrice) : '',
+  trackSerial: Boolean(product.trackSerial),
   quantityAlert: String(product.qtyAlert),
 })
 
@@ -64,6 +74,12 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
   const [selectedBranchIds, setSelectedBranchIds] = useState<Array<string>>(
     () => existingProduct?.branchIds ?? [],
   )
+  const [unitConversions, setUnitConversions] = useState<Array<UnitConversion>>(
+    () => existingProduct?.unitConversions ?? [],
+  )
+  const [selectedAttributes, setSelectedAttributes] = useState<
+    Record<string, Array<string>>
+  >(() => existingProduct?.attributes ?? {})
 
   const {
     register,
@@ -99,7 +115,15 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
       subCategory: data.subCategory,
       brand: data.brand,
       price: Number(data.price) || 0,
+      costPrice: data.costPrice ? Number(data.costPrice) : undefined,
+      wholesalePrice: data.wholesalePrice
+        ? Number(data.wholesalePrice)
+        : undefined,
+      minPrice: data.minPrice ? Number(data.minPrice) : undefined,
+      trackSerial: data.trackSerial,
       unit: data.unit,
+      unitConversions,
+      attributes: selectedAttributes,
       qty: Number(data.quantity) || 0,
       qtyAlert: Number(data.quantityAlert) || 0,
       store: storeLabel,
@@ -125,6 +149,8 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
     setFeaturedImageIndex(0)
     setAvailableInAllBranches(true)
     setSelectedBranchIds([])
+    setUnitConversions([])
+    setSelectedAttributes({})
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -193,6 +219,17 @@ const ProductFormView = ({ existingProduct }: ProductFormViewProps) => {
           register={register}
           errors={errors}
           watch={watch}
+          isEditMode={isEditMode}
+        />
+
+        <VariantsAndUnitsSection
+          control={control}
+          unitConversions={unitConversions}
+          selectedAttributes={selectedAttributes}
+          onChangeConversions={setUnitConversions}
+          onChangeAttribute={(attrName, values) =>
+            setSelectedAttributes((prev) => ({ ...prev, [attrName]: values }))
+          }
         />
 
         <ProductImagesSection
