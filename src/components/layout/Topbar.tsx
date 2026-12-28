@@ -77,7 +77,9 @@ const Topbar = () => {
   const activeBranchId = useBusinessStore((s) => s.activeBranchId)
   const setActiveBranch = useBusinessStore((s) => s.setActiveBranch)
   const activeBranch =
-    branches.find((b) => b.id === activeBranchId) ?? branches[0]
+    activeBranchId === 'all'
+      ? null
+      : branches.find((b) => b.id === activeBranchId) ?? branches[0]
   const isHeaderCollapsed = useUiStore((s) => s.isHeaderCollapsed)
   const setMobileSidebarOpen = useUiStore((s) => s.setMobileSidebarOpen)
 
@@ -187,7 +189,9 @@ const Topbar = () => {
               <Store className="size-3" />
             </span>
             <span className="max-w-36 truncate">
-              {activeBranch?.name ?? 'Main Branch'}
+              {activeBranchId === 'all'
+                ? 'All Branches'
+                : (activeBranch?.name ?? 'Main Branch')}
             </span>
             <ChevronDown className="size-3.5 text-grey-500" />
           </button>
@@ -197,10 +201,30 @@ const Topbar = () => {
               <p className="px-3.5 py-1.5 text-xsmall font-semibold text-grey-500 uppercase tracking-wide">
                 Switch Branch
               </p>
+              {user?.role === 'admin' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveBranch('all')
+                    branchMenu.close()
+                  }}
+                  className={`w-full px-3.5 py-2 text-left text-medium flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                    activeBranchId === 'all'
+                      ? 'bg-primary-100 text-brand-primary font-semibold'
+                      : 'text-grey-700 hover:bg-light-400'
+                  }`}
+                >
+                  <span className="truncate">All Branches</span>
+                  <span className="text-xsmall text-grey-500 shrink-0">
+                    All
+                  </span>
+                </button>
+              )}
               {branches
                 .filter((b) => b.isActive)
                 .map((branch) => {
-                  const isActive = branch.id === activeBranch?.id
+                  const isActive =
+                    activeBranchId !== 'all' && branch.id === activeBranch?.id
                   return (
                     <button
                       key={branch.id}
@@ -316,6 +340,35 @@ const Topbar = () => {
                   <span className="inline-block mt-1 rounded-sm bg-primary-100 px-1.5 py-0.5 text-xsmall font-semibold text-brand-primary">
                     {ROLE_LABELS[user.role]}
                   </span>
+                </div>
+
+                <div className="lg:hidden px-3.5 py-2 border-b border-secondary-soft">
+                  <label
+                    htmlFor="mobile-branch-switcher"
+                    className="block text-xsmall font-semibold text-grey-500 uppercase tracking-wide mb-1.5"
+                  >
+                    Branch
+                  </label>
+                  <select
+                    id="mobile-branch-switcher"
+                    value={activeBranchId}
+                    onChange={(e) => {
+                      setActiveBranch(e.target.value)
+                      userMenu.close()
+                    }}
+                    className="h-8.5 w-full rounded-control border border-secondary-soft bg-light-400 px-2 text-small font-medium text-grey-900 outline-none focus:border-brand-primary cursor-pointer"
+                  >
+                    {user.role === 'admin' && (
+                      <option value="all">All Branches</option>
+                    )}
+                    {branches
+                      .filter((b) => b.isActive)
+                      .map((branch) => (
+                        <option key={branch.id} value={branch.id}>
+                          {branch.name}
+                        </option>
+                      ))}
+                  </select>
                 </div>
 
                 <button

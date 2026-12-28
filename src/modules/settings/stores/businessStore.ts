@@ -28,7 +28,7 @@ export const useBusinessStore = create<BusinessState>((set) => ({
   business: INITIAL_BUSINESS_PROFILE,
   features: INITIAL_TENANT_FEATURES,
   branches: INITIAL_BRANCHES,
-  activeBranchId: INITIAL_BRANCHES[0].id,
+  activeBranchId: 'all',
 
   updateBusiness: (data) => set({ business: data }),
 
