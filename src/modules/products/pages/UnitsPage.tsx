@@ -13,11 +13,13 @@ import { exportToExcel, exportToPdf, type ExportColumn } from '@/lib/export'
 import { PermissionGate } from '@/modules/auth'
 import UnitFormModal from '../components/UnitFormModal'
 import { useCatalogStore } from '../stores/catalogStore'
+import { useProductStore } from '../stores/productStore'
 import type { Unit } from '../types/catalog'
 
-const EXPORT_COLUMNS: Array<ExportColumn<Unit>> = [
+const EXPORT_COLUMNS: Array<ExportColumn<Unit & { productCount: number }>> = [
   { header: 'Unit', value: (u) => u.name },
   { header: 'Short Name', value: (u) => u.shortName },
+  { header: 'No of Products', value: (u) => u.productCount },
   { header: 'Created Date', value: (u) => u.createdAt },
   { header: 'Status', value: (u) => (u.isActive ? 'Active' : 'Inactive') },
 ]
@@ -25,6 +27,7 @@ const EXPORT_COLUMNS: Array<ExportColumn<Unit>> = [
 const UnitsPage = () => {
   const units = useCatalogStore((s) => s.units)
   const archiveUnit = useCatalogStore((s) => s.archiveUnit)
+  const products = useProductStore((s) => s.products)
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 300)
   const [statusFilter, setStatusFilter] = useState('all')
@@ -33,21 +36,40 @@ const UnitsPage = () => {
   const [isExporting, setIsExporting] = useState(false)
   const modal = useDisclosure()
 
+  const productCountByUnit = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const p of products) {
+      if (p.isArchived) continue
+      const key = p.unit.trim().toLowerCase()
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
+    return counts
+  }, [products])
+
   const filteredUnits = useMemo(() => {
     const query = debouncedSearch.trim().toLowerCase()
-    return units.filter((u) => {
-      if (u.isArchived) return false
-      if (statusFilter === 'active' && !u.isActive) return false
-      if (statusFilter === 'inactive' && u.isActive) return false
-      if (!query) return true
-      return (
-        u.name.toLowerCase().includes(query) ||
-        u.shortName.toLowerCase().includes(query)
-      )
-    })
-  }, [units, debouncedSearch, statusFilter])
+    return units
+      .filter((u) => {
+        if (u.isArchived) return false
+        if (statusFilter === 'active' && !u.isActive) return false
+        if (statusFilter === 'inactive' && u.isActive) return false
+        if (!query) return true
+        return (
+          u.name.toLowerCase().includes(query) ||
+          u.shortName.toLowerCase().includes(query)
+        )
+      })
+      .map((u) => ({
+        ...u,
+        productCount:
+          (productCountByUnit.get(u.name.trim().toLowerCase()) ?? 0) +
+          (u.shortName.trim().toLowerCase() !== u.name.trim().toLowerCase()
+            ? (productCountByUnit.get(u.shortName.trim().toLowerCase()) ?? 0)
+            : 0),
+      }))
+  }, [units, debouncedSearch, statusFilter, productCountByUnit])
 
-  const columns: Array<TableColumn<Unit>> = useMemo(
+  const columns: Array<TableColumn<Unit & { productCount: number }>> = useMemo(
     () => [
       {
         key: 'name',
@@ -63,6 +85,15 @@ const UnitsPage = () => {
         header: 'Short Name',
         render: (item) => (
           <span className="text-grey-700 font-medium">{item.shortName}</span>
+        ),
+      },
+      {
+        key: 'productCount',
+        header: 'No of Products',
+        render: (item) => (
+          <span className="text-grey-700 whitespace-nowrap">
+            {item.productCount}
+          </span>
         ),
       },
       {

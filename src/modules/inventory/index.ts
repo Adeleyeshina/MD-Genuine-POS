@@ -1,2 +1,5 @@
 export { default as LowStocksPage } from './pages/LowStocksPage'
+export { default as ManageStockPage } from './pages/ManageStockPage'
 export { inventoryRoutes } from './routes'
+export { useStockStore } from './stores/stockStore'
+export type { StockMovement, StockMovementType } from './types/stock'

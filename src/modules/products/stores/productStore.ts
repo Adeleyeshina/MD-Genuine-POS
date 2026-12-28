@@ -7,6 +7,7 @@ interface ProductState {
   addProduct: (product: Omit<Product, 'id'>) => void
   addProducts: (products: Array<Omit<Product, 'id'>>) => void
   updateProduct: (id: string, product: Omit<Product, 'id'>) => void
+  setProductQty: (id: string, qty: number) => void
   archiveProduct: (id: string) => void
 }
 
@@ -40,6 +41,13 @@ export const useProductStore = create<ProductState>((set) => ({
     set((state) => ({
       products: state.products.map((item) =>
         item.id === id ? { ...product, id } : item,
+      ),
+    })),
+
+  setProductQty: (id, qty) =>
+    set((state) => ({
+      products: state.products.map((item) =>
+        item.id === id ? { ...item, qty } : item,
       ),
     })),
 
