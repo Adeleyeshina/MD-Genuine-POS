@@ -1,5 +1,10 @@
 export type ProductType = 'single' | 'variable'
 
+export interface UnitConversion {
+  unit: string
+  factor: number
+}
+
 export interface Product {
   id: string
   sku: string
@@ -9,7 +14,13 @@ export interface Product {
   subCategory: string
   brand: string
   price: number
+  costPrice?: number
+  wholesalePrice?: number
+  minPrice?: number
+  trackSerial?: boolean
   unit: string
+  unitConversions?: Array<UnitConversion>
+  attributes?: Record<string, Array<string>>
   qty: number
   qtyAlert: number
   store: string
@@ -39,6 +50,10 @@ export interface CreateProductFormValues {
   productType: ProductType
   quantity: string
   price: string
+  costPrice: string
+  wholesalePrice: string
+  minPrice: string
+  trackSerial: boolean
   taxType: string
   discountType: string
   discountValue: string
