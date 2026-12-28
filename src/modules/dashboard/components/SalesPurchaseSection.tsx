@@ -21,7 +21,12 @@ import {
 } from 'recharts'
 import { formatCurrency } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
-import { SALES_PURCHASE_BY_PERIOD } from '../constants/dashboardData'
+import { useBusinessStore } from '@/modules/settings'
+import {
+  getBranchFactor,
+  SALES_PURCHASE_BY_PERIOD,
+  scaleNumber,
+} from '../constants/dashboardData'
 import type { SalesPeriod } from '../types/dashboard'
 
 const PERIODS: Array<SalesPeriod> = ['1D', '1W', '1M', '3M', '6M', '1Y']
@@ -32,9 +37,15 @@ const CUSTOMER_OVERVIEW_DATA = [
 ]
 
 const SalesPurchaseSection = () => {
+  const activeBranchId = useBusinessStore((s) => s.activeBranchId)
   const [period, setPeriod] = useState<SalesPeriod>('1Y')
   const [customerRange, setCustomerRange] = useState('Today')
-  const chartData = SALES_PURCHASE_BY_PERIOD[period]
+  const factor = getBranchFactor(activeBranchId)
+  const chartData = SALES_PURCHASE_BY_PERIOD[period].map((pt) => ({
+    ...pt,
+    sales: scaleNumber(pt.sales, factor),
+    purchase: scaleNumber(pt.purchase, factor),
+  }))
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
@@ -72,14 +83,18 @@ const SalesPurchaseSection = () => {
               <span className="size-2 rounded-full bg-primary-400" />
               Total Purchase
             </p>
-            <p className="heading-5 text-grey-900 mt-0.5">49K</p>
+            <p className="heading-5 text-grey-900 mt-0.5">
+              {scaleNumber(49, factor)}K
+            </p>
           </div>
           <div className="rounded-control border border-secondary-soft px-3 py-2">
             <p className="flex items-center gap-1.5 text-small text-grey-600">
               <span className="size-2 rounded-full bg-brand-primary" />
               Total Sales
             </p>
-            <p className="heading-5 text-grey-900 mt-0.5">38K</p>
+            <p className="heading-5 text-grey-900 mt-0.5">
+              {scaleNumber(38, factor)}K
+            </p>
           </div>
         </div>
 
@@ -138,17 +153,23 @@ const SalesPurchaseSection = () => {
             <div className="rounded-control border border-secondary-soft bg-light-400 p-3 text-center">
               <UserCheck className="size-4 text-info mx-auto mb-1" />
               <p className="text-small text-grey-600">Suppliers</p>
-              <p className="text-large font-bold text-grey-900 mt-0.5">6987</p>
+              <p className="text-large font-bold text-grey-900 mt-0.5">
+                {scaleNumber(6987, factor)}
+              </p>
             </div>
             <div className="rounded-control border border-secondary-soft bg-light-400 p-3 text-center">
               <Users className="size-4 text-brand-primary mx-auto mb-1" />
               <p className="text-small text-grey-600">Customer</p>
-              <p className="text-large font-bold text-grey-900 mt-0.5">4896</p>
+              <p className="text-large font-bold text-grey-900 mt-0.5">
+                {scaleNumber(4896, factor)}
+              </p>
             </div>
             <div className="rounded-control border border-secondary-soft bg-light-400 p-3 text-center">
               <ShoppingBag className="size-4 text-teal mx-auto mb-1" />
               <p className="text-small text-grey-600">Orders</p>
-              <p className="text-large font-bold text-grey-900 mt-0.5">487</p>
+              <p className="text-large font-bold text-grey-900 mt-0.5">
+                {scaleNumber(487, factor)}
+              </p>
             </div>
           </div>
         </div>

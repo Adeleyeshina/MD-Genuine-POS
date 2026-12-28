@@ -18,6 +18,30 @@ import type {
 
 const CURRENT_YEAR = new Date().getFullYear()
 
+const BRANCH_MULTIPLIERS: Record<string, number> = {
+  all: 1,
+  'br-main': 0.48,
+  'br-electro': 0.32,
+  'br-downtown': 0.2,
+}
+
+export function getBranchFactor(branchId: string): number {
+  return BRANCH_MULTIPLIERS[branchId] ?? 0.25
+}
+
+export function scaleCurrencyText(value: string, factor: number): string {
+  if (factor === 1) return value
+  const prefix = value.startsWith('₦') ? '₦' : ''
+  const raw = Number(value.replace(/[^0-9.]/g, ''))
+  if (Number.isNaN(raw)) return value
+  const scaled = Math.round(raw * factor)
+  return `${prefix}${scaled.toLocaleString('en-NG')}`
+}
+
+export function scaleNumber(value: number, factor: number): number {
+  return Math.round(value * factor)
+}
+
 export const DATE_RANGE_OPTIONS: Array<string> = [
   `01 Jan ${CURRENT_YEAR} - 07 Jan ${CURRENT_YEAR}`,
   `08 Jan ${CURRENT_YEAR} - 14 Jan ${CURRENT_YEAR}`,

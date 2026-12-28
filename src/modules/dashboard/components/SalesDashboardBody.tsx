@@ -12,11 +12,14 @@ import {
 } from 'recharts'
 import Badge from '@/components/ui/Badge'
 import { formatCurrency } from '@/lib/formatters'
+import { useBusinessStore } from '@/modules/settings'
 import {
   BEST_SELLERS,
   COUNTRY_SALES_DATA,
+  getBranchFactor,
   SALES_ANALYTICS_DATA,
   SALES_RECENT_TRANSACTIONS,
+  scaleNumber,
 } from '../constants/dashboardData'
 import type { SalesRecentTransaction } from '../types/dashboard'
 
@@ -33,8 +36,14 @@ const STATUS_VARIANT: Record<
 }
 
 const SalesDashboardBody = () => {
+  const activeBranchId = useBusinessStore((s) => s.activeBranchId)
   const [year, setYear] = useState(YEAR_OPTIONS[0])
   const [countryRange, setCountryRange] = useState('This Week')
+  const factor = getBranchFactor(activeBranchId)
+  const analyticsData = SALES_ANALYTICS_DATA.map((pt) => ({
+    ...pt,
+    amount: scaleNumber(pt.amount, factor),
+  }))
 
   return (
     <div className="flex flex-col gap-5">
@@ -181,7 +190,7 @@ const SalesDashboardBody = () => {
 
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={SALES_ANALYTICS_DATA}>
+              <AreaChart data={analyticsData}>
                 <defs>
                   <linearGradient
                     id="salesAnalyticsGradient"

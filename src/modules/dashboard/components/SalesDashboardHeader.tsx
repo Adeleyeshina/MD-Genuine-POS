@@ -5,14 +5,22 @@ import RefreshButton from '@/components/shared/RefreshButton'
 import Button from '@/components/ui/Button'
 import Image from '@/components/ui/Image'
 import { useAuthStore } from '@/modules/auth'
+import { useBusinessStore } from '@/modules/settings'
 import { useUiStore } from '@/stores/uiStore'
-import { DATE_RANGE_OPTIONS } from '../constants/dashboardData'
+import {
+  DATE_RANGE_OPTIONS,
+  getBranchFactor,
+  scaleCurrencyText,
+  scaleNumber,
+} from '../constants/dashboardData'
 
 const SalesDashboardHeader = () => {
   const user = useAuthStore((s) => s.user)
+  const activeBranchId = useBusinessStore((s) => s.activeBranchId)
   const isHeaderCollapsed = useUiStore((s) => s.isHeaderCollapsed)
   const toggleHeaderCollapse = useUiStore((s) => s.toggleHeaderCollapse)
   const [selectedRange, setSelectedRange] = useState(DATE_RANGE_OPTIONS[0])
+  const factor = getBranchFactor(activeBranchId)
 
   const displayName = user?.name?.replace(/\s*\(.*\)$/, '') ?? 'Admin'
 
@@ -69,7 +77,9 @@ const SalesDashboardHeader = () => {
             <p className="text-large font-medium text-brand-primary">
               Weekly Earning
             </p>
-            <p className="heading-3 text-grey-900 mt-1">₦95,000.45</p>
+            <p className="heading-3 text-grey-900 mt-1">
+              {scaleCurrencyText('₦95,000.45', factor)}
+            </p>
             <p className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-small sm:text-medium text-grey-600 mt-2">
               <span className="inline-flex items-center gap-0.5 font-semibold text-success whitespace-nowrap shrink-0">
                 <ArrowUpRight className="size-3.5" />
@@ -102,7 +112,9 @@ const SalesDashboardHeader = () => {
             className="size-full object-contain"
           />
           <div>
-            <p className="heading-3 text-brand-white">10,000+</p>
+            <p className="heading-3 text-brand-white">
+              {scaleNumber(10000, factor).toLocaleString()}+
+            </p>
             <p className="text-large text-brand-white/90 mt-1">
               No of Total Sales
             </p>
@@ -124,7 +136,9 @@ const SalesDashboardHeader = () => {
             className="size-full object-contain"
           />
           <div>
-            <p className="heading-3 text-brand-white">800+</p>
+            <p className="heading-3 text-brand-white">
+              {scaleNumber(800, factor).toLocaleString()}+
+            </p>
             <p className="text-large text-brand-white/90 mt-1">
               No of Purchased Goods
             </p>

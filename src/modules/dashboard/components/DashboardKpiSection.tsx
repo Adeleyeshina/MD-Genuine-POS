@@ -17,9 +17,13 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/modules/auth'
+import { useBusinessStore } from '@/modules/settings'
 import {
   DATE_RANGE_OPTIONS,
   FINANCIAL_KPIS,
+  getBranchFactor,
+  scaleCurrencyText,
+  scaleNumber,
   SUMMARY_KPIS,
 } from '../constants/dashboardData'
 import type { FinancialKpi, SummaryKpi } from '../types/dashboard'
@@ -40,8 +44,16 @@ const FINANCIAL_ICONS: Record<FinancialKpi['iconName'], typeof TrendingUp> = {
 
 const DashboardKpiSection = () => {
   const user = useAuthStore((s) => s.user)
+  const activeBranchId = useBusinessStore((s) => s.activeBranchId)
+  const branches = useBusinessStore((s) => s.branches)
   const [selectedRange, setSelectedRange] = useState(DATE_RANGE_OPTIONS[0])
   const [showAlert, setShowAlert] = useState(true)
+
+  const factor = getBranchFactor(activeBranchId)
+  const activeBranchName =
+    activeBranchId === 'all'
+      ? 'All Branches'
+      : (branches.find((b) => b.id === activeBranchId)?.name ?? 'Branch')
 
   return (
     <div className="flex flex-col gap-5">
@@ -52,8 +64,10 @@ const DashboardKpiSection = () => {
           </h1>
           <p className="text-large text-grey-600">
             You have{' '}
-            <span className="font-semibold text-brand-primary">200+</span>{' '}
-            Orders, Today
+            <span className="font-semibold text-brand-primary">
+              {scaleNumber(200, factor)}+
+            </span>{' '}
+            Orders, Today ({activeBranchName})
           </p>
         </div>
 
@@ -123,7 +137,7 @@ const DashboardKpiSection = () => {
                 </p>
                 <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                   <span className="heading-5 text-brand-white">
-                    {kpi.amount}
+                    {scaleCurrencyText(kpi.amount, factor)}
                   </span>
                   <span
                     className={cn(
@@ -155,7 +169,9 @@ const DashboardKpiSection = () => {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="heading-5 text-grey-900">{kpi.amount}</p>
+                  <p className="heading-5 text-grey-900">
+                    {scaleCurrencyText(kpi.amount, factor)}
+                  </p>
                   <p className="text-medium text-grey-600 mt-1">{kpi.label}</p>
                 </div>
                 <div

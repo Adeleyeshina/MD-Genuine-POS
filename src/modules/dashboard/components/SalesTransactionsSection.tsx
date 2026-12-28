@@ -19,9 +19,13 @@ import {
 import Badge from '@/components/ui/Badge'
 import { formatCurrency } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
+import { useBusinessStore } from '@/modules/settings'
 import {
+  getBranchFactor,
   RECENT_TRANSACTIONS,
   SALES_STATISTICS_DATA,
+  scaleCurrencyText,
+  scaleNumber,
 } from '../constants/dashboardData'
 import type { TransactionStatus, TransactionTab } from '../types/dashboard'
 
@@ -48,8 +52,20 @@ const CURRENT_YEAR = new Date().getFullYear()
 const YEAR_OPTIONS = [String(CURRENT_YEAR), String(CURRENT_YEAR - 1)]
 
 const SalesTransactionsSection = () => {
+  const activeBranchId = useBusinessStore((s) => s.activeBranchId)
   const [year, setYear] = useState(YEAR_OPTIONS[0])
   const [activeTab, setActiveTab] = useState<TransactionTab>('Sale')
+  const factor = getBranchFactor(activeBranchId)
+
+  const chartData = useMemo(
+    () =>
+      SALES_STATISTICS_DATA.map((pt) => ({
+        ...pt,
+        revenue: scaleNumber(pt.revenue, factor),
+        expense: scaleNumber(pt.expense, factor),
+      })),
+    [factor],
+  )
 
   const visibleTransactions = useMemo(
     () => RECENT_TRANSACTIONS.filter((t) => t.tab === activeTab),
@@ -84,7 +100,9 @@ const SalesTransactionsSection = () => {
         <div className="flex flex-wrap items-center gap-3 my-4">
           <div className="rounded-control border border-secondary-soft px-3 py-2">
             <div className="flex items-center gap-2">
-              <span className="heading-5 text-teal">₦48,988,078</span>
+              <span className="heading-5 text-teal">
+                {scaleCurrencyText('₦48,988,078', factor)}
+              </span>
               <span className="inline-flex items-center gap-0.5 rounded-control bg-success px-1.5 py-0.5 text-xsmall font-semibold text-brand-white">
                 <ArrowUpRight className="size-3" />
                 25%
@@ -95,7 +113,9 @@ const SalesTransactionsSection = () => {
 
           <div className="rounded-control border border-secondary-soft px-3 py-2">
             <div className="flex items-center gap-2">
-              <span className="heading-5 text-orange">₦12,189</span>
+              <span className="heading-5 text-orange">
+                {scaleCurrencyText('₦12,189', factor)}
+              </span>
               <span className="inline-flex items-center gap-0.5 rounded-control bg-danger px-1.5 py-0.5 text-xsmall font-semibold text-brand-white">
                 <ArrowDownRight className="size-3" />
                 30%
@@ -107,7 +127,7 @@ const SalesTransactionsSection = () => {
 
         <div className="h-60 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={SALES_STATISTICS_DATA} stackOffset="sign" barSize={10}>
+            <BarChart data={chartData} stackOffset="sign" barSize={10}>
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
