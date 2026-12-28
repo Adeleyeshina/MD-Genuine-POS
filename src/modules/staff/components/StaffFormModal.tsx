@@ -9,7 +9,8 @@ import Select from '@/components/ui/Select'
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import { sanitizeInput, validateSafeInput } from '@/lib/sanitize'
 import { ALL_PERMISSIONS } from '@/modules/auth'
-import { BRANCH_OPTIONS, DEFAULT_STAFF_VALUES } from '../constants/staffData'
+import { useBusinessStore } from '@/modules/settings'
+import { DEFAULT_STAFF_VALUES } from '../constants/staffData'
 import { useStaffStore } from '../stores/staffStore'
 import type { StaffFormValues, StaffMember } from '../types/staff'
 import PermissionChecklist from './PermissionChecklist'
@@ -67,6 +68,10 @@ const StaffFormModal = ({
 }: StaffFormModalProps) => {
   const addStaff = useStaffStore((s) => s.addStaff)
   const updateStaff = useStaffStore((s) => s.updateStaff)
+  const branches = useBusinessStore((s) => s.branches)
+  const liveBranchOptions = branches
+    .filter((b) => b.isActive)
+    .map((b) => ({ label: b.name, value: b.name }))
   const [showPassword, setShowPassword] = useState(false)
   const { copy } = useCopyToClipboard('Password copied to clipboard')
 
@@ -276,7 +281,7 @@ const StaffFormModal = ({
             <Select
               label="Assigned Branch"
               required
-              options={BRANCH_OPTIONS}
+              options={liveBranchOptions}
               error={errors.branch?.message}
               {...register('branch', { required: 'Branch is required' })}
             />
