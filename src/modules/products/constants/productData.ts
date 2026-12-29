@@ -16,6 +16,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Main Branch Store',
     warehouse: 'Lavish Warehouse',
     createdBy: 'James Kirwin',
+    image: '/images/products/lenovo-ideapad-3.png',
   },
   {
     id: 'prd-2',
@@ -32,6 +33,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Electro Mart',
     warehouse: 'Central Hub',
     createdBy: 'Francis Chang',
+    image: '/images/products/beats-pro.png',
   },
   {
     id: 'prd-3',
@@ -48,6 +50,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Downtown Outlet',
     warehouse: 'North Storage',
     createdBy: 'Antonio Engle',
+    image: '/images/products/nike-jordan.png',
   },
   {
     id: 'prd-4',
@@ -64,6 +67,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Electro Mart',
     warehouse: 'Central Hub',
     createdBy: 'Leo Kelly',
+    image: '/images/products/apple-watch-5.png',
   },
   {
     id: 'prd-5',
@@ -80,6 +84,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Main Branch Store',
     warehouse: 'Lavish Warehouse',
     createdBy: 'Annette Walker',
+    image: '/images/products/amazon-echo-dot.png',
   },
   {
     id: 'prd-6',
@@ -96,6 +101,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Main Branch Store',
     warehouse: 'Central Hub',
     createdBy: 'John Weaver',
+    image: '/images/products/sanford-chair-sofa.png',
   },
   {
     id: 'prd-7',
@@ -112,6 +118,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Downtown Outlet',
     warehouse: 'North Storage',
     createdBy: 'Gary Hennessy',
+    image: '/images/products/red-premium-satchel.png',
   },
   {
     id: 'prd-8',
@@ -128,6 +135,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Electro Mart',
     warehouse: 'Central Hub',
     createdBy: 'Eleanor Panek',
+    image: '/images/products/iphone-14-pro.png',
   },
   {
     id: 'prd-9',
@@ -144,6 +152,7 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Main Branch Store',
     warehouse: 'Lavish Warehouse',
     createdBy: 'William Levy',
+    image: '/images/products/gaming-chair.png',
   },
   {
     id: 'prd-10',
@@ -160,5 +169,6 @@ export const INITIAL_PRODUCTS: Array<Product> = [
     store: 'Downtown Outlet',
     warehouse: 'North Storage',
     createdBy: 'Charlotte Klotz',
+    image: '/images/products/borealis-backpack.png',
   },
 ]
