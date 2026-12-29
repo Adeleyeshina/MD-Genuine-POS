@@ -1,5 +1,8 @@
 export { default as LowStocksPage } from './pages/LowStocksPage'
 export { default as ManageStockPage } from './pages/ManageStockPage'
+export { default as StockAdjustmentPage } from './pages/StockAdjustmentPage'
+export { default as StockTransferPage } from './pages/StockTransferPage'
 export { inventoryRoutes } from './routes'
+export { useStockOpsStore } from './stores/stockOpsStore'
 export { useStockStore } from './stores/stockStore'
 export type { StockMovement, StockMovementType } from './types/stock'
