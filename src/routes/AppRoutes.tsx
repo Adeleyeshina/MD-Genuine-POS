@@ -4,7 +4,9 @@ import { auditRoutes } from '@/modules/audit'
 import { authRoutes, NotFoundPage, protectedAuthRoutes } from '@/modules/auth'
 import { dashboardRoutes } from '@/modules/dashboard'
 import { inventoryRoutes } from '@/modules/inventory'
+import { posRoutes, posTerminalRoutes } from '@/modules/pos'
 import { productRoutes } from '@/modules/products'
+import { purchaseRoutes } from '@/modules/purchases'
 import { settingsRoutes } from '@/modules/settings'
 import { staffRoutes } from '@/modules/staff'
 import { placeholderRoutes } from './placeholderRoutes'
@@ -16,8 +18,10 @@ const AppRoutes = () => {
 
       <Route element={<AppLayout />}>
         {dashboardRoutes}
+        {posRoutes}
         {productRoutes}
         {inventoryRoutes}
+        {purchaseRoutes}
         {staffRoutes}
         {settingsRoutes}
         {auditRoutes}
@@ -25,6 +29,7 @@ const AppRoutes = () => {
         {placeholderRoutes}
       </Route>
 
+      {posTerminalRoutes}
       {authRoutes}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

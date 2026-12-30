@@ -13,7 +13,6 @@ interface PlaceholderEntry {
 // Each will be remove  here when its real `src/modules/<module>/routes.tsx` is created.
 const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
   { path: '/super-admin', title: 'Super Admin Overview', roles: ['admin'] },
-  { path: '/pos', title: 'POS Terminal', permission: 'pos:access' },
 
   // Sales & Promo
   { path: '/sales', title: 'Sales Orders', permission: 'sales:view' },
@@ -32,16 +31,11 @@ const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
 
   // Stock & Purchases
   { path: '/inventory/expired', title: 'Expired Products', permission: 'inventory:view' },
-  { path: '/stock/adjustment', title: 'Stock Adjustment', permission: 'inventory:adjust' },
-  { path: '/stock/transfer', title: 'Stock Transfer', permission: 'inventory:transfer' },
-  { path: '/purchases', title: 'Purchases', permission: 'purchases:view' },
   { path: '/purchases/orders', title: 'Purchase Orders', permission: 'purchases:manage' },
   { path: '/purchases/returns', title: 'Purchase Return', permission: 'purchases:manage' },
 
   // Peoples & Finance
-  { path: '/peoples/customers', title: 'Customers', permission: 'customers:view' },
   { path: '/peoples/billers', title: 'Billers', permission: 'sales:view' },
-  { path: '/peoples/suppliers', title: 'Suppliers', permission: 'suppliers:view' },
   { path: '/peoples/warehouses', title: 'Warehouses', permission: 'inventory:view' },
   { path: '/finance/expenses', title: 'Expenses', permission: 'finance:view' },
   { path: '/finance/income', title: 'Income', permission: 'finance:view' },
