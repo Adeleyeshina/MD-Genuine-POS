@@ -1,5 +1,12 @@
 export type BusinessType = string
 
+export type PosLayoutId =
+  | 'design-1'
+  | 'design-2'
+  | 'design-3'
+  | 'design-4'
+  | 'design-5'
+
 export interface BusinessProfile {
   name: string
   type: BusinessType
@@ -18,6 +25,7 @@ export interface TenantFeatures {
   enableVariants: boolean
   enableWholesale: boolean
   enableSerialTracking: boolean
+  posLayout: PosLayoutId
 }
 
 export interface Branch {

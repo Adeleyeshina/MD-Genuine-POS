@@ -1,4 +1,4 @@
-import { Building2, SlidersHorizontal, Receipt } from 'lucide-react'
+import { Building2, Check, Eye, SlidersHorizontal, Receipt } from 'lucide-react'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
@@ -8,14 +8,22 @@ import Button from '@/components/ui/Button'
 import CreatableSelect from '@/components/ui/CreatableSelect'
 import Image from '@/components/ui/Image'
 import Input from '@/components/ui/Input'
+import Modal from '@/components/ui/Modal'
 import { sanitizeInput, validateSafeInput } from '@/lib/sanitize'
 import { cn } from '@/lib/utils'
-import { BUSINESS_TYPE_OPTIONS } from '../constants/businessData'
+import {
+  BUSINESS_TYPE_OPTIONS,
+  POS_LAYOUT_OPTIONS,
+} from '../constants/businessData'
 import { useBusinessStore } from '../stores/businessStore'
-import type { BusinessProfile, TenantFeatures } from '../types/business'
+import type {
+  BusinessProfile,
+  PosLayoutId,
+  TenantFeatures,
+} from '../types/business'
 
 const FEATURE_ITEMS: Array<{
-  key: keyof TenantFeatures
+  key: Exclude<keyof TenantFeatures, 'posLayout'>
   title: string
   description: string
 }> = [
@@ -52,6 +60,7 @@ const BusinessSettingsPage = () => {
   const [logoPreview, setLogoPreview] = useState<string | undefined>(
     business.logo,
   )
+  const [previewLayout, setPreviewLayout] = useState<PosLayoutId | null>(null)
 
   const {
     register,
@@ -321,6 +330,75 @@ const BusinessSettingsPage = () => {
                 </div>
               )
             })}
+
+            <div className="pt-5 flex flex-col gap-3">
+              <div>
+                <p className="text-large font-semibold text-grey-900">
+                  POS Screen Layout
+                </p>
+                <p className="text-small text-grey-600">
+                  Preview and choose which POS design this business uses. All
+                  layouts share the same cart, pricing, and checkout engine.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {POS_LAYOUT_OPTIONS.map((opt) => {
+                  const isSelected = features.posLayout === opt.value
+                  return (
+                    <div
+                      key={opt.value}
+                      className={cn(
+                        'rounded-card border overflow-hidden bg-brand-white transition-all flex flex-col',
+                        isSelected
+                          ? 'border-brand-primary ring-2 ring-brand-primary/20'
+                          : 'border-secondary-soft hover:border-brand-primary/60',
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateFeatures({ posLayout: opt.value })
+                          toast.success(`POS layout set to ${opt.label}`)
+                        }}
+                        className="relative aspect-4/3 w-full bg-light-400 overflow-hidden cursor-pointer group"
+                      >
+                        <Image
+                          src={opt.previewImage}
+                          alt={opt.label}
+                          containerClassName="size-full"
+                          className="size-full object-cover object-top transition-transform group-hover:scale-[1.03]"
+                        />
+                        {isSelected && (
+                          <span className="absolute top-2 right-2 size-6 rounded-full bg-brand-primary text-brand-white flex items-center justify-center shadow-sm">
+                            <Check className="size-3.5" />
+                          </span>
+                        )}
+                      </button>
+
+                      <div className="p-3 flex items-start justify-between gap-2 mt-auto">
+                        <div className="min-w-0">
+                          <p className="text-medium font-semibold text-grey-900 truncate">
+                            {opt.label}
+                          </p>
+                          <p className="text-xsmall text-grey-500 line-clamp-2 mt-0.5">
+                            {opt.description}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewLayout(opt.value)}
+                          title="Preview full size"
+                          className="size-7 rounded-control border border-secondary-soft bg-brand-white text-grey-600 hover:border-brand-primary hover:text-brand-primary flex items-center justify-center cursor-pointer shrink-0"
+                        >
+                          <Eye className="size-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -328,6 +406,54 @@ const BusinessSettingsPage = () => {
           <Button type="submit">Save Settings</Button>
         </div>
       </form>
+
+      <Modal
+        isOpen={Boolean(previewLayout)}
+        onClose={() => setPreviewLayout(null)}
+        title={
+          POS_LAYOUT_OPTIONS.find((o) => o.value === previewLayout)?.label ??
+          'POS Layout Preview'
+        }
+        size="xl"
+        footer={
+          previewLayout && (
+            <>
+              <Button
+                variant="secondary"
+                onClick={() => setPreviewLayout(null)}
+              >
+                Close
+              </Button>
+              <Button
+                onClick={() => {
+                  const opt = POS_LAYOUT_OPTIONS.find(
+                    (o) => o.value === previewLayout,
+                  )
+                  updateFeatures({ posLayout: previewLayout })
+                  toast.success(`POS layout set to ${opt?.label ?? previewLayout}`)
+                  setPreviewLayout(null)
+                }}
+              >
+                Use This Design
+              </Button>
+            </>
+          )
+        }
+      >
+        {previewLayout && (
+          <div className="rounded-control border border-secondary-soft overflow-hidden bg-light-400">
+            <Image
+              src={
+                POS_LAYOUT_OPTIONS.find((o) => o.value === previewLayout)
+                  ?.previewImage ?? ''
+              }
+              alt="POS layout preview"
+              containerClassName="w-full"
+              className="w-full h-auto object-contain"
+            />
+          </div>
+        )}
+      </Modal>
     </div>
   )
 }
