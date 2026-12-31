@@ -124,9 +124,39 @@ const PosDesign2 = () => {
                       <p className="text-medium font-semibold text-grey-900 truncate">
                         {item.name}
                       </p>
-                      <p className="text-xsmall text-grey-500">
-                        {formatCurrency(item.unitPrice)} / {item.unit}
-                      </p>
+                      <div className="flex items-center gap-1 mt-0.5 flex-wrap">
+                        <span className="text-xsmall text-grey-500">₦</span>
+                        <input
+                          type="number"
+                          min="0"
+                          placeholder="0"
+                          aria-label={`Unit price for ${item.name}`}
+                          value={item.unitPrice === 0 ? '' : item.unitPrice}
+                          onChange={(e) =>
+                            s.setItemUnitPrice(
+                              item.productId,
+                              Number(e.target.value) || 0,
+                            )
+                          }
+                          className={cn(
+                            'w-20 h-6 rounded-control border bg-brand-white px-1.5 text-xsmall focus:outline-none',
+                            item.unitPrice < (item.minPrice ?? item.retailPrice)
+                              ? 'border-danger ring-1 ring-danger/40 text-danger focus:border-danger'
+                              : item.unitPrice > item.retailPrice
+                                ? 'border-success text-success focus:border-success'
+                                : 'border-secondary-soft text-grey-800 focus:border-brand-primary',
+                          )}
+                        />
+                        <span className="text-xsmall text-grey-500">
+                          / {item.unit}
+                        </span>
+                        {item.minPrice !== undefined &&
+                          item.unitPrice < item.minPrice && (
+                            <span className="w-full text-[10px] font-medium text-danger">
+                              Below min {formatCurrency(item.minPrice)} (PIN required)
+                            </span>
+                          )}
+                      </div>
                     </div>
                     <button
                       type="button"

@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { ShieldAlert } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Modal from '@/components/ui/Modal'
 import { formatCurrency } from '@/lib/formatters'
 import { WALK_IN_CUSTOMER_ID } from '../stores/customerStore'
+import { usePosStore } from '../stores/posStore'
 import type { PaymentEntry, PosPaymentMethod } from '../types/pos'
 
 interface CheckoutModalProps {
@@ -13,7 +15,7 @@ interface CheckoutModalProps {
   customerId: string
   defaultMethod: PosPaymentMethod
   onClose: () => void
-  onConfirm: (payments: Array<PaymentEntry>) => void
+  onConfirm: (payments: Array<PaymentEntry>, managerApprovedBy?: string) => void
 }
 
 const CheckoutModal = ({
@@ -25,6 +27,11 @@ const CheckoutModal = ({
   onConfirm,
 }: CheckoutModalProps) => {
   const isWalkIn = customerId === WALK_IN_CUSTOMER_ID
+  const cart = usePosStore((s) => s.cart)
+  const belowMinItems = cart.filter(
+    (item) => item.minPrice !== undefined && item.unitPrice < item.minPrice,
+  )
+  const [managerPin, setManagerPin] = useState('')
   const [cash, setCash] = useState(
     defaultMethod === 'cash' || defaultMethod === 'split'
       ? String(Math.ceil(grandTotal))
@@ -54,12 +61,19 @@ const CheckoutModal = ({
       toast.error(`Remaining balance: ${formatCurrency(balance)}`)
       return
     }
+    if (belowMinItems.length > 0 && managerPin.trim().length < 4) {
+      toast.error('Enter a manager approval PIN (4+ digits) for below-min price')
+      return
+    }
     const entries: Array<PaymentEntry> = []
     if (cashAmt > 0) entries.push({ method: 'cash', amount: cashAmt })
     if (transferAmt > 0) entries.push({ method: 'transfer', amount: transferAmt })
     if (cardAmt > 0) entries.push({ method: 'card', amount: cardAmt })
     if (creditAmt > 0) entries.push({ method: 'credit', amount: creditAmt })
-    onConfirm(entries)
+    onConfirm(
+      entries,
+      belowMinItems.length > 0 ? 'Manager Override' : undefined,
+    )
   }
 
   return (
@@ -117,6 +131,28 @@ const CheckoutModal = ({
             onChange={(e) => setCredit(e.target.value)}
           />
         </div>
+
+        {belowMinItems.length > 0 && (
+          <div className="rounded-control border border-orange/40 bg-warning-soft p-3 flex flex-col gap-2">
+            <div className="flex items-start gap-2 text-small text-grey-900">
+              <ShieldAlert className="size-4 text-orange shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold">Manager Approval Required</p>
+                <p className="text-grey-700">
+                  {belowMinItems.length} item(s) priced below minimum selling
+                  price.
+                </p>
+              </div>
+            </div>
+            <Input
+              label="Manager Approval PIN"
+              type="password"
+              placeholder="Enter 4+ digit PIN"
+              value={managerPin}
+              onChange={(e) => setManagerPin(e.target.value)}
+            />
+          </div>
+        )}
 
         <div className="rounded-control border border-secondary-soft bg-light-400 p-3 text-medium flex flex-col gap-1">
           <div className="flex justify-between">

@@ -1,3 +1,4 @@
+export { default as ReceiptModal } from './components/ReceiptModal'
 export { default as CustomersPage } from './pages/CustomersPage'
 export { default as PosPage } from './pages/PosPage'
 export { posRoutes, posTerminalRoutes } from './routes'

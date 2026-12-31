@@ -26,6 +26,7 @@ export interface CartItem {
   priceTier: PriceTier
   retailPrice: number
   wholesalePrice: number
+  minPrice?: number
   unitPrice: number
 }
 
@@ -59,6 +60,9 @@ export interface SaleRecord {
   createdAt: string
   reprintCount: number
   idempotencyKey: string
+  isVoided?: boolean
+  voidReason?: string
+  managerApprovedBy?: string
 }
 
 export interface HeldOrder {

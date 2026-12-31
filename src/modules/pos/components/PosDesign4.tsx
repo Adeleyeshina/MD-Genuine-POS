@@ -210,9 +210,33 @@ const PosDesign4 = () => {
                         In Stock: {item.maxQty}
                       </p>
                     </div>
-                    <span className="col-span-2 text-right text-grey-700">
-                      {formatCurrency(item.unitPrice)}
-                    </span>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="0"
+                      aria-label={`Unit price for ${item.name}`}
+                      value={item.unitPrice === 0 ? '' : item.unitPrice}
+                      onChange={(e) =>
+                        s.setItemUnitPrice(
+                          item.productId,
+                          Number(e.target.value) || 0,
+                        )
+                      }
+                      title={
+                        item.minPrice !== undefined &&
+                        item.unitPrice < item.minPrice
+                          ? `Below min ${formatCurrency(item.minPrice)} (PIN required)`
+                          : undefined
+                      }
+                      className={cn(
+                        'col-span-2 h-6 w-full rounded-control border bg-brand-white px-1 text-right text-xsmall focus:outline-none',
+                        item.unitPrice < (item.minPrice ?? item.retailPrice)
+                          ? 'border-danger ring-1 ring-danger/40 text-danger focus:border-danger'
+                          : item.unitPrice > item.retailPrice
+                            ? 'border-success text-success focus:border-success'
+                            : 'border-secondary-soft text-grey-800 focus:border-brand-primary',
+                      )}
+                    />
                     <div className="col-span-3 flex items-center justify-center gap-1">
                       <button
                         type="button"

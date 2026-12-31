@@ -3,6 +3,17 @@ import type { Customer } from '../types/pos'
 
 export const WALK_IN_CUSTOMER_ID = 'cust-walkin'
 
+export interface CustomerLedgerEntry {
+  id: string
+  customerId: string
+  type: 'credit_sale' | 'payment'
+  amount: number
+  balanceAfter: number
+  reference: string
+  note: string
+  createdAt: string
+}
+
 const INITIAL_CUSTOMERS: Array<Customer> = [
   {
     id: WALK_IN_CUSTOMER_ID,
@@ -61,8 +72,44 @@ const INITIAL_CUSTOMERS: Array<Customer> = [
   },
 ]
 
+const CURRENT_YEAR = new Date().getFullYear()
+
+const INITIAL_LEDGER: Array<CustomerLedgerEntry> = [
+  {
+    id: 'led-1',
+    customerId: 'cust-1',
+    type: 'credit_sale',
+    amount: 75000,
+    balanceAfter: 75000,
+    reference: `INV-${CURRENT_YEAR}-10412`,
+    note: 'Credit sale — Beats Pro & accessories',
+    createdAt: `${CURRENT_YEAR}-12-10T10:30:00Z`,
+  },
+  {
+    id: 'led-2',
+    customerId: 'cust-1',
+    type: 'payment',
+    amount: 30000,
+    balanceAfter: 45000,
+    reference: `PAY-${CURRENT_YEAR}-201`,
+    note: 'Part payment via bank transfer',
+    createdAt: `${CURRENT_YEAR}-12-18T14:15:00Z`,
+  },
+  {
+    id: 'led-3',
+    customerId: 'cust-3',
+    type: 'credit_sale',
+    amount: 18000,
+    balanceAfter: 18000,
+    reference: `INV-${CURRENT_YEAR}-10428`,
+    note: 'Credit sale — Store balance',
+    createdAt: `${CURRENT_YEAR}-12-20T09:00:00Z`,
+  },
+]
+
 interface CustomerState {
   customers: Array<Customer>
+  ledger: Array<CustomerLedgerEntry>
   addCustomer: (
     customer: Omit<Customer, 'id' | 'code' | 'debtBalance'>,
   ) => Customer
@@ -71,11 +118,16 @@ interface CustomerState {
     customer: Omit<Customer, 'id' | 'code' | 'debtBalance'>,
   ) => void
   archiveCustomer: (id: string) => void
-  adjustDebt: (id: string, delta: number) => void
+  adjustDebt: (
+    id: string,
+    delta: number,
+    meta?: { reference?: string; note?: string },
+  ) => void
 }
 
 export const useCustomerStore = create<CustomerState>((set, get) => ({
   customers: INITIAL_CUSTOMERS,
+  ledger: INITIAL_LEDGER,
 
   addCustomer: (customer) => {
     const nextNum = get().customers.length
@@ -105,12 +157,29 @@ export const useCustomerStore = create<CustomerState>((set, get) => ({
       ),
     })),
 
-  adjustDebt: (id, delta) =>
-    set((state) => ({
-      customers: state.customers.map((c) =>
-        c.id === id
-          ? { ...c, debtBalance: Math.max(0, c.debtBalance + delta) }
-          : c,
-      ),
-    })),
+  adjustDebt: (id, delta, meta) =>
+    set((state) => {
+      const target = state.customers.find((c) => c.id === id)
+      if (!target || delta === 0) return state
+      const balanceAfter = Math.max(0, target.debtBalance + delta)
+      const entry: CustomerLedgerEntry = {
+        id: `led-${Date.now()}`,
+        customerId: id,
+        type: delta > 0 ? 'credit_sale' : 'payment',
+        amount: Math.abs(delta),
+        balanceAfter,
+        reference:
+          meta?.reference ||
+          `${delta > 0 ? 'INV' : 'PAY'}-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`,
+        note:
+          meta?.note || (delta > 0 ? 'Credit sale' : 'Debt repayment'),
+        createdAt: new Date().toISOString(),
+      }
+      return {
+        customers: state.customers.map((c) =>
+          c.id === id ? { ...c, debtBalance: balanceAfter } : c,
+        ),
+        ledger: [entry, ...state.ledger],
+      }
+    }),
 }))

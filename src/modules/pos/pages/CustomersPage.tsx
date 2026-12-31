@@ -1,4 +1,4 @@
-import { Archive, Banknote, Edit, PlusCircle } from 'lucide-react'
+import { Archive, Banknote, Edit, History, PlusCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import ConfirmDialog from '@/components/shared/ConfirmDialog'
@@ -15,6 +15,7 @@ import { exportToExcel, exportToPdf, type ExportColumn } from '@/lib/export'
 import { formatCurrency } from '@/lib/formatters'
 import { PermissionGate } from '@/modules/auth'
 import CustomerFormModal from '../components/CustomerFormModal'
+import CustomerLedgerModal from '../components/CustomerLedgerModal'
 import { useCustomerStore } from '../stores/customerStore'
 import type { Customer } from '../types/pos'
 
@@ -43,6 +44,7 @@ const CustomersPage = () => {
   const [repayingCustomer, setRepayingCustomer] = useState<Customer | null>(
     null,
   )
+  const [ledgerCustomer, setLedgerCustomer] = useState<Customer | null>(null)
   const [repayAmount, setRepayAmount] = useState('')
   const [isExporting, setIsExporting] = useState(false)
 
@@ -134,6 +136,16 @@ const CustomersPage = () => {
         className: 'text-right',
         render: (c) => (
           <div className="flex items-center justify-end gap-1.5">
+            {!c.isWalkIn && (
+              <button
+                type="button"
+                onClick={() => setLedgerCustomer(c)}
+                title="View debt ledger"
+                className="size-8 rounded-control border border-secondary-soft bg-brand-white text-grey-700 hover:border-info hover:text-info flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <History className="size-3.5" />
+              </button>
+            )}
             {c.debtBalance > 0 && (
               <button
                 type="button"
@@ -314,6 +326,11 @@ const CustomersPage = () => {
           onChange={(e) => setRepayAmount(e.target.value)}
         />
       </Modal>
+
+      <CustomerLedgerModal
+        customer={ledgerCustomer}
+        onClose={() => setLedgerCustomer(null)}
+      />
 
       <ConfirmDialog
         isOpen={Boolean(archivingCustomer)}

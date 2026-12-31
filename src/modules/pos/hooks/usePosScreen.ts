@@ -125,8 +125,11 @@ export function usePosScreen() {
     checkoutModal.open()
   }
 
-  const handleConfirmSale = (payments: Array<PaymentEntry>) => {
-    const sale = pos.completeSale(payments)
+  const handleConfirmSale = (
+    payments: Array<PaymentEntry>,
+    managerApprovedBy?: string,
+  ) => {
+    const sale = pos.completeSale(payments, managerApprovedBy)
     checkoutModal.close()
     if (sale) {
       toast.success(`Sale ${sale.reference} completed`)
