@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import { useAuthStore } from '@/modules/auth'
 import { useStockStore } from '@/modules/inventory'
 import type { Product } from '@/modules/products'
@@ -259,7 +260,9 @@ const INITIAL_SALES: Array<SaleRecord> = [
   },
 ]
 
-export const usePosStore = create<PosState>((set, get) => ({
+export const usePosStore = create<PosState>()(
+  persist(
+    (set, get) => ({
   cart: [],
   customerId: WALK_IN_CUSTOMER_ID,
   taxEnabled: false,
@@ -558,4 +561,19 @@ export const usePosStore = create<PosState>((set, get) => ({
       discountValue: 0,
       selectedPaymentMethod: 'cash',
     }),
-}))
+    }),
+    {
+      name: 'md-pos-register',
+      partialize: (state) => ({
+        cart: state.cart,
+        customerId: state.customerId,
+        taxEnabled: state.taxEnabled,
+        shippingAmount: state.shippingAmount,
+        discountType: state.discountType,
+        discountValue: state.discountValue,
+        selectedPaymentMethod: state.selectedPaymentMethod,
+        heldOrders: state.heldOrders,
+      }),
+    },
+  ),
+)

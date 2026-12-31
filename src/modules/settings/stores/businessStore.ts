@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import {
   INITIAL_BRANCHES,
   INITIAL_BUSINESS_PROFILE,
@@ -24,52 +25,65 @@ interface BusinessState {
   setActiveBranch: (id: string) => void
 }
 
-export const useBusinessStore = create<BusinessState>((set) => ({
-  business: INITIAL_BUSINESS_PROFILE,
-  features: INITIAL_TENANT_FEATURES,
-  branches: INITIAL_BRANCHES,
-  activeBranchId: 'all',
+export const useBusinessStore = create<BusinessState>()(
+  persist(
+    (set) => ({
+      business: INITIAL_BUSINESS_PROFILE,
+      features: INITIAL_TENANT_FEATURES,
+      branches: INITIAL_BRANCHES,
+      activeBranchId: 'all',
 
-  updateBusiness: (data) => set({ business: data }),
+      updateBusiness: (data) => set({ business: data }),
 
-  updateFeatures: (data) =>
-    set((state) => ({
-      features: { ...state.features, ...data },
-    })),
+      updateFeatures: (data) =>
+        set((state) => ({
+          features: { ...state.features, ...data },
+        })),
 
-  addBranch: (branch) =>
-    set((state) => {
-      const id = `br-${Date.now()}`
-      const nextBranches = branch.isDefault
-        ? state.branches.map((b) => ({ ...b, isDefault: false }))
-        : state.branches
-      return {
-        branches: [{ ...branch, id }, ...nextBranches],
-      }
+      addBranch: (branch) =>
+        set((state) => {
+          const id = `br-${Date.now()}`
+          const nextBranches = branch.isDefault
+            ? state.branches.map((b) => ({ ...b, isDefault: false }))
+            : state.branches
+          return {
+            branches: [{ ...branch, id }, ...nextBranches],
+          }
+        }),
+
+      updateBranch: (id, branch) =>
+        set((state) => ({
+          branches: state.branches.map((b) => {
+            if (b.id === id) return { ...branch, id }
+            return branch.isDefault ? { ...b, isDefault: false } : b
+          }),
+        })),
+
+      toggleBranchStatus: (id) =>
+        set((state) => ({
+          branches: state.branches.map((b) =>
+            b.id === id ? { ...b, isActive: !b.isActive } : b,
+          ),
+        })),
+
+      setDefaultBranch: (id) =>
+        set((state) => ({
+          branches: state.branches.map((b) => ({
+            ...b,
+            isDefault: b.id === id,
+          })),
+        })),
+
+      setActiveBranch: (id) => set({ activeBranchId: id }),
     }),
-
-  updateBranch: (id, branch) =>
-    set((state) => ({
-      branches: state.branches.map((b) => {
-        if (b.id === id) return { ...branch, id }
-        return branch.isDefault ? { ...b, isDefault: false } : b
+    {
+      name: 'md-pos-business',
+      partialize: (state) => ({
+        business: state.business,
+        features: state.features,
+        branches: state.branches,
+        activeBranchId: state.activeBranchId,
       }),
-    })),
-
-  toggleBranchStatus: (id) =>
-    set((state) => ({
-      branches: state.branches.map((b) =>
-        b.id === id ? { ...b, isActive: !b.isActive } : b,
-      ),
-    })),
-
-  setDefaultBranch: (id) =>
-    set((state) => ({
-      branches: state.branches.map((b) => ({
-        ...b,
-        isDefault: b.id === id,
-      })),
-    })),
-
-  setActiveBranch: (id) => set({ activeBranchId: id }),
-}))
+    },
+  ),
+)
