@@ -154,9 +154,9 @@ const PurchasesPage = () => {
                       }
                     }}
                     title="Receive stock into ledger"
-                    className="h-8 rounded-control border border-success bg-success-soft text-success hover:bg-success hover:text-brand-white px-2.5 text-small font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                    className="h-8 rounded-control border border-success bg-success-soft text-success hover:bg-success hover:text-brand-white px-2.5 text-small font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                   >
-                    <CheckCircle2 className="size-3.5" />
+                    <CheckCircle2 className="size-3.5 shrink-0" />
                     Receive
                   </button>
                 )}

@@ -72,7 +72,7 @@ const PageHeader = ({
         <div
           className={cn(
             'flex flex-wrap items-center gap-2',
-            actions ? 'w-full sm:w-auto' : 'ml-auto',
+            actions || leadingActions ? 'w-full sm:w-auto' : 'ml-auto',
           )}
         >
           {(leadingActions || showCollapseHeader) && (
