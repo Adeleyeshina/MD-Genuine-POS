@@ -7,6 +7,7 @@ import { inventoryRoutes } from '@/modules/inventory'
 import { posRoutes, posTerminalRoutes } from '@/modules/pos'
 import { productRoutes } from '@/modules/products'
 import { purchaseRoutes } from '@/modules/purchases'
+import { salesRoutes } from '@/modules/sales'
 import { settingsRoutes } from '@/modules/settings'
 import { staffRoutes } from '@/modules/staff'
 import { placeholderRoutes } from './placeholderRoutes'
@@ -22,6 +23,7 @@ const AppRoutes = () => {
         {productRoutes}
         {inventoryRoutes}
         {purchaseRoutes}
+        {salesRoutes}
         {staffRoutes}
         {settingsRoutes}
         {auditRoutes}

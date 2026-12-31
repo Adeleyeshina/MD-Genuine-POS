@@ -15,10 +15,6 @@ const PLACEHOLDER_PAGES: Array<PlaceholderEntry> = [
   { path: '/super-admin', title: 'Super Admin Overview', roles: ['admin'] },
 
   // Sales & Promo
-  { path: '/sales', title: 'Sales Orders', permission: 'sales:view' },
-  { path: '/sales/invoices', title: 'Invoices', permission: 'sales:view' },
-  { path: '/sales/returns', title: 'Sales Return', permission: 'sales:refund' },
-  { path: '/sales/quotations', title: 'Quotations', permission: 'sales:view' },
   { path: '/promo/coupons', title: 'Coupons', permission: 'promo:view' },
   { path: '/promo/gift-cards', title: 'Gift Cards', permission: 'promo:view' },
   { path: '/promo/discounts', title: 'Discounts', permission: 'promo:view' },

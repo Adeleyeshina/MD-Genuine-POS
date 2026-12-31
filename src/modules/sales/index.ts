@@ -1,0 +1,5 @@
+export { default as InvoicesPage } from './pages/InvoicesPage'
+export { default as QuotationsPage } from './pages/QuotationsPage'
+export { default as SalesOrdersPage } from './pages/SalesOrdersPage'
+export { default as SalesReturnsPage } from './pages/SalesReturnsPage'
+export { salesRoutes } from './routes'
